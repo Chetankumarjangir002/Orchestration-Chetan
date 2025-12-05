@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "total": 7,
+    "passed": 5,
+    "failed": 2,
+    "errors": 0
+  },
+  "results": [
+    {
+      "test": "Agent Initialization",
+      "status": "PASS",
+      "result": true,
+      "timestamp": "2025-10-28T17:16:08.749671"
+    },
+    {
+      "test": "Tool Functionality",
+      "status": "FAIL",
+      "result": false,
+      "timestamp": "2025-10-28T17:16:08.750064"
+    },
+    {
+      "test": "Data Reading",
+      "status": "PASS",
+      "result": true,
+      "timestamp": "2025-10-28T17:16:08.750448"
+    },
+    {
+      "test": "Document Creation",
+      "status": "FAIL",
+      "result": false,
+      "timestamp": "2025-10-28T17:16:08.751207"
+    },
+    {
+      "test": "Integration",
+      "status": "PASS",
+      "result": true,
+      "timestamp": "2025-10-28T17:16:08.751531"
+    },
+    {
+      "test": "Error Handling",
+      "status": "PASS",
+      "result": true,
+      "timestamp": "2025-10-28T17:16:08.758945"
+    },
+    {
+      "test": "Performance",
+      "status": "PASS",
+      "result": true,
+      "timestamp": "2025-10-28T17:16:08.759588"
+    }
+  ],
+  "timestamp": "2025-10-28T17:16:08.764202"
+}

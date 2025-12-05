@@ -1,0 +1,635 @@
+tools:
+  - id: accufund_formatter
+    name: Accufund Formatter
+    description: Formats Excel files to Accufund-compatible format
+    category: accounting
+    base_url: http://localhost:5000
+    api_endpoint: /api/v1/format
+    info_endpoint: /api/v1/info
+    health_endpoint: /api/v1/health
+    http_method: POST
+    required_params:
+      - name: file
+        type: file
+        description: Excel file to format (.xlsx only)
+        allowed_types: [".xlsx"]
+    optional_params:
+      - name: format_type
+        type: string
+        default: "standard"
+      - name: output_format
+        type: string
+        default: "excel"
+    examples:
+      - "Format this Excel file for Accufund"
+
+  - id: tracker_1099
+    name: 1099 Tracker
+    description: Track vendor payments for 1099 tax reporting with AI classification
+    category: tax_compliance
+    base_url: http://localhost:5001
+    api_endpoint: /api/v1/track
+    info_endpoint: /api/v1/info
+    health_endpoint: /api/v1/health
+    http_method: POST
+    required_params:
+      - name: action
+        type: string
+        options: ["add", "classify", "query", "report"]
+    optional_params:
+      - name: file
+        type: file
+        description: Vendor data file (CSV/Excel)
+      - name: tax_year
+        type: string
+        default: "current year"
+    examples:
+      - "Track vendors for 1099 reporting"
+
+  # - id: directory_maker
+  #   name: Directory Maker
+  #   description: Creates formatted directories from Excel/CSV data
+  #   category: document_generation
+  #   base_url: http://localhost:3000 
+  #   # api_endpoint: /api/v1/create-directory
+  #   api_endpoint: "/api/v1/execute"
+  #   info_endpoint: /api/v1/info
+  #   # health_endpoint: /api/v1/health
+  #   health_endpoint: "/health"  
+  #   http_method: POST
+  #   required_params:
+  #     - name: file
+  #       type: file
+  #       description: Excel or CSV file with directory entries
+  #   optional_params:
+  #     - name: directory_type
+  #       type: string
+  #       default: "custom"
+  #     - name: output_format
+  #       type: string
+  #       default: "pdf"
+  #   examples:
+  #     - "Create board directory from this Excel"
+  - id: directory_maker
+    name: Directory Maker
+    description: Creates formatted directories from Excel/CSV/ZIP data. Supports ZIP files containing folder structures or Excel/CSV files with client lists.
+    category: document_generation
+    base_url: http://localhost:3000 
+    api_endpoint: "/api/v1/execute"
+    info_endpoint: /api/v1/info
+    health_endpoint: "/health"  
+    http_method: POST
+    required_params:
+      - name: file
+        type: file
+        description: Excel, CSV, or ZIP file with directory entries
+        allowed_types: [".xlsx", ".xls", ".csv", ".zip"]
+    optional_params:
+      - name: directory_type
+        type: string
+        default: "custom"
+      - name: output_format
+        type: string
+        default: "xlsm"
+    examples:
+      - "Create board directory from this Excel"
+      - "Create client directories from ZIP file"
+
+  - id: gl_comparison
+    name: GL Comparison Tool
+    description: Compare AP Aging with General Ledger to identify discrepancies
+    category: accounting
+    base_url: http://localhost:5003
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /api/v1/health
+    http_method: POST
+    required_params:
+      - name: ap_file
+        type: file
+        description: AP Aging report file (CSV or Excel)
+        allowed_types: [".csv", ".xlsx", ".xls"]
+      - name: gl_file
+        type: file
+        description: General Ledger file (CSV or Excel)
+        allowed_types: [".csv", ".xlsx", ".xls"]
+    optional_params:
+      - name: tolerance
+        type: number
+        default: 0.01
+        description: Tolerance threshold for amount matching
+    examples:
+      - "Compare my AP aging and GL files"
+      - "Compare AP Aging with General Ledger"
+
+  - id: capital_outlay
+    name: Capital Addition Sampling & Testwork
+    description: Comprehensive capital expenditure analysis and audit workpaper generation
+    category: audit
+    base_url: http://localhost:5005
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: gl_file
+        type: file
+        description: General Ledger file (CSV or Excel) - Required
+        allowed_types: [".csv", ".xlsx", ".xls", ".pdf", ".txt"]
+    optional_params:
+      - name: tb_file
+        type: file
+        description: Trial Balance file (CSV or Excel) - Optional
+        allowed_types: [".csv", ".xlsx", ".xls"]
+      - name: policy_file
+        type: file
+        description: Capitalization policy document - Optional
+        allowed_types: [".pdf", ".txt", ".xlsx"]
+      - name: cap_threshold
+        type: number
+        default: 500
+        description: Capitalization threshold in dollars
+      - name: isi_level
+        type: number
+        default: 10000
+        description: Individual Significant Item (ISI) level in dollars
+      - name: coverage_target
+        type: number
+        default: 0.75
+        description: Target coverage percentage (0-1)
+      - name: materiality
+        type: number
+        default: 50000
+        description: Materiality threshold in dollars
+    examples:
+      - "Analyze capital additions from my GL file"
+      - "Run CapEx testwork on this data"
+      - "Generate audit workpapers for capital expenditures"
+      - "Compare CapEx vs R&M expenses"
+    port: 5005
+
+  - id: audit_liability
+    name: Audit Liability Tool
+    description: Analyze subsequent period payments to identify unrecorded liabilities
+    category: audit
+    base_url: http://localhost:5006
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: file
+        type: file
+        description: At least one file is required (Check Register or Subsequent GL)
+        allowed_types: [ ".xlsx", ".xls" ]
+    optional_params:
+      - name: fiscal_year_end
+        type: string
+        description: Fiscal year end date (YYYY-MM-DD), will auto-detect if not provided
+        example: "2024-12-31"
+      - name: client_name
+        type: string
+        default: "Client"
+      - name: session_name
+        type: string
+        default: "Auto-generated"
+      - name: materiality_threshold
+        type: number
+        default: 10000
+        description: Materiality threshold in dollars
+    examples:
+      - "Analyze subsequent payments for unrecorded liabilities"
+      - "Check for unrecorded liabilities in my GL file"
+    port: 5006
+
+  - id: soc1_process_control
+    name: SOC-1 Process Control Analysis
+    description: AI-powered document processing for SOC-1 audit controls. Extracts text from documents, sends to N8N for AI analysis, generates Excel reports with control recommendations.
+    category: audit
+    base_url: http://localhost:5007
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: document_file
+        type: file
+        description: Document to process (PDF, DOCX, XLSX, PNG, JPG)
+        allowed_types: [ ".pdf", ".docx", ".xlsx", ".xls", ".png", ".jpg", ".jpeg" ]
+    optional_params:
+      - name: repeat_count
+        type: integer
+        default: 1
+        description: Number of times to process the document
+      - name: finalize
+        type: boolean
+        default: false
+        description: Whether to finalize and generate control sheet
+    examples:
+      - "Analyze this document for SOC-1 process controls"
+      - "Generate SOC-1 control analysis report"
+      - "Extract SOC-1 controls from my document"
+      - "Process this PDF for SOC-1 audit"
+    port: 5007
+    
+  - id: securities_deposits
+    name: Securities Deposits Analysis
+    description: AI-powered analysis of securities deposits for audit purposes with aging analysis, interest calculations, compliance tracking, and audit program generation
+    category: audit
+    base_url: http://localhost:5008
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: file
+        type: file
+        description: Deposit data file (Excel, CSV, or PDF with OCR)
+        allowed_types: [ ".xlsx", ".xls", ".csv", ".pdf" ]
+    optional_params:
+      - name: analysis_type
+        type: string
+        default: "all"
+        description: Type of analysis (aging, interest, unclaimed, exception, compliance, all)
+        options: ["aging", "interest", "unclaimed", "exception", "compliance", "all"]
+      - name: org_type
+        type: string
+        default: "NPO"
+        description: Organization type for audit program (NPO, Government, Commercial)
+        options: ["NPO", "Government", "Commercial"]
+      - name: report_type
+        type: string
+        default: "summary"
+        description: Report type to generate (summary, aging, interest, exception, compliance, unclaimed)
+        options: ["summary", "aging", "interest", "exception", "compliance", "unclaimed"]
+      - name: generate_audit_program
+        type: boolean
+        default: false
+        description: Generate comprehensive audit program
+    examples:
+      - "Analyze securities deposits from this file"
+      - "Run aging analysis on securities deposits"
+      - "Calculate interest on deposits"
+      - "Identify unclaimed deposits"
+      - "Generate NPO audit program for securities"
+      - "Check compliance of securities deposits"
+    port: 5008
+
+  - id: rrf_generator
+    name: RRF Generator
+    description: Generate Letter of Instruction from RRF-1 PDF forms by extracting data and populating Word templates with automatic fee calculation
+    category: tax
+    base_url: http://localhost:5009
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: pdf_file
+        type: file
+        description: RRF-1 PDF form with client data
+        allowed_types: [".pdf"]
+      - name: word_file
+        type: file
+        description: Word template with placeholders
+        allowed_types: [".docx", ".doc"]
+    optional_params:
+      - name: approval_date
+        type: string
+        format: YYYY-MM-DD
+        default: "current_date"
+        description: Approval/filing date
+    template_placeholders:
+      - placeholder: "<<Date>>"
+        description: Current date (auto-filled)
+      - placeholder: "<<Signing Person>>"
+        description: Full name of authorized signer
+      - placeholder: "<<Title>>"
+        description: Title/position of signer
+      - placeholder: "<<Client Name>>"
+        description: Organization/client name
+      - placeholder: "<<Address>>"
+        description: Full mailing address (Line 1 + Line 2)
+      - placeholder: "<<First Name>>"
+        description: First name only of signer
+      - placeholder: "<<Fee>>"
+        description: Calculated IRS filing fee based on revenue
+      - placeholder: "<<Fiscal Year>>"
+        description: Tax/fiscal year
+      - placeholder: "<<Date1>>"
+        description: Approval date from input
+    fee_schedule:
+      - range: "< $50,000"
+        fee: "$25"
+      - range: "$50,000 - $99,999"
+        fee: "$50"
+      - range: "$100,000 - $249,999"
+        fee: "$75"
+      - range: "$250,000 - $999,999"
+        fee: "$100"
+      - range: "$1M - $4.99M"
+        fee: "$200"
+      - range: "$5M - $19.99M"
+        fee: "$400"
+      - range: "$20M - $99.99M"
+        fee: "$800"
+      - range: "$100M - $499.99M"
+        fee: "$1,000"
+      - range: "$500M+"
+        fee: "$1,200"
+    examples:
+      - "Generate RRF letter of instruction"
+      - "Create Form 990 letter from RRF-1 PDF"
+      - "Process RRF-1 form with my template"
+      - "Fill RRF template with PDF data"
+    port: 5009
+
+  - id: cover_letter_crafter
+    name: Cover Letter Crafter
+    description: Generate tax return cover letters from Excel data containing Form 990 instructions
+    category: tax
+    base_url: http://localhost:5010
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: file
+        type: file
+        description: Excel file with cover letter data (.xlsx, .xls)
+        allowed_types: [".xlsx", ".xls"]
+      - name: client_name
+        type: string
+        description: Client name (e.g., "ABC Nonprofit")
+      - name: draft_type
+        type: string
+        description: Draft type
+        options: ["Preliminary Draft", "Revised Draft", "Final Package"]
+      - name: tax_year
+        type: string
+        description: Tax year (e.g., "2023")
+      - name: format
+        type: string
+        description: Output format (docx or pdf)
+        options: ["docx", "pdf"]
+    excel_structure:
+      columns:
+        - "S. No."
+        - "Form"
+        - "Part"
+        - "Line"
+        - "Topic"
+        - "Applicability"
+        - "Prefill Status"
+        - "Header"
+        - "Instruction – Prefilled"
+        - "Instruction – Data Required"
+        - "Instruction – Applicability Unknown"
+      processing_rules:
+        - "Only process rows where Applicability == 'Applicable'"
+        - "Select instruction based on Prefill Status"
+        - "Group by Header with bullet points if multiple instructions"
+        - "Handles typo: 'Confirm Applicabilty' (missing i)"
+    formatting:
+      font: "Palatino Linotype"
+      size: "11pt"
+      color: "Dark Blue (#003366)"
+      alignment: "Justified"
+      margins: "1.0 inch left/right"
+    examples:
+      - "Generate cover letter for ABC Nonprofit"
+      - "Create tax return cover letter"
+      - "Generate Form 990 cover letter"
+    port: 5010
+  - id: rm_testwork
+    name: R&M Testwork Agent
+    description: Audit tool for Repair & Maintenance expense testing to identify potential capitalization errors
+    category: audit
+    base_url: http://localhost:5011
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: gl_file
+        type: file
+        description: General Ledger Excel file with R&M transactions
+        allowed_types: [".xlsx", ".xls", ".csv"]
+    optional_params:
+      - name: capitalization_threshold
+        type: number
+        default: 5000
+        description: Threshold for auto-inclusion
+      - name: materiality
+        type: number
+        default: 25000
+        description: Materiality threshold
+      - name: client_name
+        type: string
+        default: "Client"
+        description: Client name for the audit
+    examples:
+      - "Analyze R&M expenses for capitalization errors"
+      - "Run R&M testwork on my GL file"
+      - "Test repair and maintenance expenses"
+    port: 5011
+  - id: je_testwork
+    name: Journal Entry Testwork Agent
+    description: AI-powered audit tool for journal entry risk analysis, sample selection, and workpaper generation
+    category: audit
+    base_url: http://localhost:5012
+    api_endpoint: /api/v1/execute
+    http_method: POST
+    health_endpoint: /health
+    port: 5012
+    required_params:
+      - name: gl_file
+        type: file
+        description: General Ledger file (CSV, Excel, or PDF)
+    optional_params:
+      - name: investigate_threshold
+        type: number
+        description: Amount threshold for investigation
+        default: 1000
+      - name: materiality
+        type: number
+        description: Materiality threshold
+        default: 10000
+      - name: coverage_target
+        type: number
+        description: Target coverage percentage
+        default: 0.8
+      - name: period_end_window
+        type: number
+        description: Days before/after period end to flag
+        default: 7
+      - name: high_risk_keywords
+        type: string
+        description: Comma-separated high-risk keywords
+        default: adjusting,reversal,year-end,correction,JE,manual
+      - name: client_name
+        type: string
+        description: Client name for audit
+        default: Client
+      - name: framework
+        type: string
+        description: Accounting framework (GAAP/IFRS)
+        default: GAAP
+    outputs:
+      - JE_Population.xlsx
+      - JE_Sample_Selection.xlsx
+      - JE_Request_List.xlsx
+      - JE_Test_Workpaper.xlsx
+      - JE_Exceptions_Log.xlsx
+      - Proposed_AJEs.xlsx
+      - JE_Summary_Memo.md
+  - id: prepaid_expense_analysis
+    name: Prepaid Expense Analysis
+    description: Analyze prepaid expenses by comparing GL, TB, and invoice data; generate journal entries for discrepancies
+    category: audit
+    base_url: http://localhost:5013
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /api/v1/health
+    http_method: POST
+    required_params:
+      - name: gl_file
+        type: file
+        description: General Ledger file (Excel, CSV, or PDF)
+        allowed_types: [".xlsx", ".xls", ".csv", ".pdf"]
+      - name: tb_file
+        type: file
+        description: Trial Balance file (Excel, CSV, or PDF)
+        allowed_types: [".xlsx", ".xls", ".csv", ".pdf"]
+      - name: invoice_file
+        type: file
+        description: Invoice/supporting documentation file (Excel, CSV, or PDF)
+        allowed_types: [".xlsx", ".xls", ".csv", ".pdf"]
+    optional_params:
+      - name: client_name
+        type: string
+        default: "Client"
+        description: Client name for report
+      - name: materiality_threshold
+        type: number
+        default: 100.00
+        description: Threshold for flagging discrepancies (in dollars)
+      - name: analysis_date
+        type: string
+        format: YYYY-MM-DD
+        default: "current_date"
+        description: Analysis date
+    examples:
+      - "Analyze prepaid expenses from my GL, TB, and invoice files"
+      - "Run prepaid expense analysis"
+      - "Check for prepaid discrepancies"
+    port: 5013
+  - id: rrf_status_tracker
+    name: RRF Status Tracker
+    description: Check charity registration status for multiple EINs and update Monday.com
+    category: compliance
+    base_url: http://localhost:5015
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+      - name: file
+        type: file
+        description: Excel file containing EIN Number column
+        allowed_types: [".xlsx", ".xls"]
+    optional_params:
+      - name: update_monday
+        type: boolean
+        default: true
+        description: Whether to update Monday.com items
+    examples:
+      - "Check RRF status for all EINs in Excel"
+      - "Verify charity registration status"
+      - "Update Monday.com with RRF status"
+    port: 5015
+  - id: budget_preparation
+    name: Budget Preparation Assistance
+    description: AI-powered budget preparation and management with MongoDB storage and Gemini recommendations
+    category: financial_management
+    base_url: http://localhost:5016
+    api_endpoint: /api/budgets
+    info_endpoint: /api/info
+    health_endpoint: /api/health
+    http_method: POST
+    required_params:
+      - name: client_name
+        type: string
+        description: Client/organization name
+      - name: budget_period
+        type: string
+        description: Budget period (e.g., "FY 2024-2025")
+      - name: prepared_by
+        type: string
+        description: Name of person preparing budget
+    optional_params:
+      - name: method
+        type: string
+        default: "detailed"
+        options: ["detailed", "lump_sum"]
+        description: Budget preparation method
+      - name: inflation_rate
+        type: number
+        default: 0.0
+        description: Inflation rate percentage
+      - name: planned_adjustments
+        type: string
+        default: ""
+        description: Planned budget adjustments notes
+      - name: total_funding
+        type: number
+        description: Total funding amount (required for lump_sum method)
+      - name: prior_budget_file
+        type: file
+        description: Prior year budget Excel/CSV file
+        allowed_types: [".xlsx", ".xls", ".csv"]
+      - name: gl_data_file
+        type: file
+        description: General Ledger transaction data
+        allowed_types: [".xlsx", ".xls", ".csv"]
+      - name: manual_data
+        type: json
+        description: Manual budget data as JSON array
+    features:
+      - "Detailed budget preparation with prior year analysis"
+      - "Lump sum allocation based on proportional distribution"
+      - "AI-powered recommendations using Google Gemini"
+      - "MongoDB-backed persistence and audit trail"
+      - "Client and user management"
+      - "GridFS file storage"
+      - "Excel export with formatting"
+      - "Carryover calculations"
+      - "Variance analysis"
+    examples:
+      - "Prepare a budget for ABC Nonprofit for FY 2025"
+      - "Allocate $500,000 based on prior year spending"
+      - "Create detailed budget with 3% inflation adjustment"
+    port: 5016
+  - id: py_mapper_990
+    name: 990 PY Mapper
+    description: Process Excel files for 990 Prior Year mapping with sheet transformations
+    category: tax
+    base_url: http://localhost:5017
+    api_endpoint: /api/v1/execute
+    info_endpoint: /api/v1/info
+    health_endpoint: /health
+    http_method: POST
+    required_params:
+    - name: input_files
+      type: file_list
+      description: Excel files to process (.xlsx, .xls)
+      allowed_types: [".xlsx", ".xls"]
+    - name: template_file
+      type: file
+      description: Template Excel file for mapping
+      allowed_types: [".xlsx", ".xls"]
+    examples:
+    - "Process 990 PY Excel files"
+    - "Map prior year data to current year template"
+    port: 5017
+  

@@ -1,0 +1,17 @@
+Flask==3.0.0
+Werkzeug==3.0.1
+python-dotenv==1.0.0
+
+# Existing project dependencies
+crewai==0.1.5
+google-generativeai==0.3.2
+python-docx==1.1.0
+openpyxl==3.1.2
+pandas==2.1.4
+PyPDF2==3.0.1
+reportlab==4.0.7
+Pillow==10.1.0
+docx2pdf==0.1.8
+
+# Optional but recommended
+gunicorn==21.2.0  # For production deployment

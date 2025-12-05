@@ -1,0 +1,7 @@
+crewai
+crewai-tools
+python-dotenv
+pyyaml
+litellm
+pandas
+openpyxl

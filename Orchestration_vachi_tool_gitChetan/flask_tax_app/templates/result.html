@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Tax Processing Orchestration</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <style>
+        .result-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .success-header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        /* Conversational Mode Header */
+        .conversation-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* API Tool Header (NEW) */
+        .api-tool-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        /* Conversational Answer Display */
+        .conversation-answer {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 30px 0;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2c3e50;
+            white-space: pre-wrap;
+        }
+
+        .conversation-answer p {
+            margin-bottom: 1rem;
+        }
+
+        .answer-metadata {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 2px solid #dee2e6;
+            font-size: 14px;
+        }
+
+        .metadata-badge {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* API Tool Badge (NEW) */
+        .api-badge {
+            background: #f5576c;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .file-card {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .file-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+
+        /* API File Card (NEW) */
+        .api-file-card {
+            border: 2px solid #f5576c;
+            background: linear-gradient(to right, #fff5f7 0%, #ffffff 100%);
+        }
+
+        .file-icon {
+            font-size: 48px;
+            color: #413178;
+            margin-right: 20px;
+        }
+
+        .file-info h5 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .file-meta {
+            color: #6c757d;
+            font-size: 14px;
+        }
+
+        .summary-card {
+            background: #f8f9fa;
+            border-left: 4px solid #413178;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        /* API Summary Card (NEW) */
+        .api-summary-card {
+            background: #fff5f7;
+            border-left: 4px solid #f5576c;
+        }
+
+        .error-container {
+            max-width: 800px;
+            margin: 100px auto;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .error-icon {
+            font-size: 72px;
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+
+        /* Copy button styling */
+        .copy-btn {
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn.copied {
+            background-color: #28a745 !important;
+            border-color: #28a745 !important;
+        }
+
+        /* API Tool Results Section (NEW) */
+        .api-result-section {
+            background: #f8f9fa;
+            border: 2px solid #f5576c;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+
+        .api-result-message {
+            background: white;
+            border-left: 4px solid #f5576c;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-size: 15px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .tool-badge.accufund { background: #007bff; color: white; }
+        .tool-badge.tracker { background: #28a745; color: white; }
+        .tool-badge.directory { background: #6f42c1; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark" style="background-color: #413178;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-file-invoice"></i> Tax Processing Orchestration
+            </a>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if result %}
+
+            {% if result.get('type') == 'conversation' %}
+            <!-- ============================================ -->
+            <!-- CONVERSATIONAL MODE RESULT -->
+            <!-- ============================================ -->
+            <div class="result-container">
+                <div class="success-header conversation-header">
+                    <div class="success-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h1>AI Response</h1>
+                    <p class="mb-0">Here's what I found for you</p>
+                </div>
+
+                <!-- Answer Display -->
+                <div class="conversation-answer">
+                    {{ result.get('message', 'No response provided') }}
+
+                    <div class="answer-metadata">
+                        <span class="metadata-badge">
+                            <i class="fas fa-brain"></i> Conversational Mode
+                        </span>
+                        <span class="metadata-badge">
+                            <i class="fas fa-microchip"></i> Meta-Llama-3.1-70B
+                        </span>
+                        {% if result.get('timestamp') %}
+                        <span class="metadata-badge">
+                            <i class="fas fa-clock"></i>
+                            {{ result.get('timestamp').split('T')[1].split('.')[0] }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary btn-lg me-3" onclick="location.href='/'">
+                        <i class="fas fa-comments"></i> Ask Another Question
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg copy-btn" onclick="copyAnswer(this)">
+                        <i class="fas fa-copy"></i> Copy Answer
+                    </button>
+                </div>
+            </div>
+
+            {% elif result.get('type') == 'action' %}
+            <!-- ============================================ -->
+            <!-- ACTION MODE RESULT -->
+            <!-- ============================================ -->
+            {% set action_result = result.get('result', {}) %}
+            {% set execution_method = result.get('execution_method', 'unknown') %}
+
+            <!-- ============================================ -->
+            <!-- API TOOL RESULT (NEW) -->
+            <!-- ============================================ -->
+            {% if execution_method == 'api_call' %}
+            <div class="result-container">
+                <div class="success-header api-tool-header">
+                    <div class="success-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h1>API Tool Execution</h1>
+                    <p class="mb-0">{{ action_result.get('tool_name', 'Tool') }} processed successfully</p>
+                </div>
+
+                <!-- Tool Information -->
+                <div class="api-summary-card summary-card">
+                    <h4><i class="fas fa-tools"></i> Execution Details</h4>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <strong>Tool:</strong><br>
+                            <span class="tool-badge {{ action_result.get('tool_id', '').split('_')[0] }}">
+                                {{ action_result.get('tool_name', action_result.get('tool_id', 'Unknown')) }}
+                            </span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Method:</strong><br>
+                            <span class="badge bg-primary">API Call</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Status:</strong><br>
+                            {% if action_result.get('success') %}
+                            <span class="badge bg-success">Success</span>
+                            {% else %}
+                            <span class="badge bg-danger">Failed</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Result Message -->
+                {% if action_result.get('success') %}
+                <div class="api-result-section">
+                    <h5><i class="fas fa-info-circle"></i> Result Summary</h5>
+
+                    <!-- Tool-specific summary -->
+                    {% if action_result.get('summary') %}
+                    <div class="api-result-message">
+                        {% set summary = action_result.get('summary') %}
+
+                        {% if action_result.get('tool_id') == 'accufund_formatter' %}
+                            <strong>✅ Accufund Formatting Complete</strong><br><br>
+                            📊 <strong>Rows Processed:</strong> {{ summary.get('rows_processed', 0) }}<br>
+                            📁 <strong>Original File:</strong> {{ summary.get('original_filename', 'N/A') }}<br>
+                            💾 <strong>Output Size:</strong> {{ (summary.get('output_size_bytes', 0) / 1024) | round(2) }} KB<br>
+                            ⏱️ <strong>Processing Time:</strong> {{ (summary.get('processing_time_ms', 0) / 1000) | round(2) }}s<br>
+                            📋 <strong>Sheet Name:</strong> {{ summary.get('sheet_name', '#Formatted') }}<br>
+                            <br>
+                            <strong>Columns Added:</strong> {{ summary.get('columns_added', []) | join(', ') }}
+
+                        {% elif action_result.get('tool_id') == 'tracker_1099' %}
+                            {% set nested = action_result.get('result', {}) %}
+                            {% set action_type = nested.get('action', 'unknown') %}
+
+                            {% if action_type == 'add' %}
+                                <strong>✅ Step 1/3: Vendors Added</strong><br><br>
+                                👥 <strong>Vendors Processed:</strong> {{ nested.get('vendors_processed', 0) }}<br>
+                                💰 <strong>Total Amount:</strong> ${{ "{:,.2f}".format(nested.get('total_amount', 0)) }}<br>
+                                📋 <strong>Session ID:</strong> {{ nested.get('session_id', 'N/A')[:16] }}...
+
+                            {% elif action_type == 'classify' %}
+                                <strong>✅ Step 2/3: Vendors Classified</strong><br><br>
+                                {% set categories = nested.get('categories', {}) %}
+                                📊 <strong>Classification Results:</strong><br>
+                                • 1099-Eligible: {{ categories.get('1099-Eligible', 0) }} vendors<br>
+                                • Non-Reportable: {{ categories.get('Non-Reportable', 0) }} vendors<br>
+                                • W-9 Required: {{ categories.get('W-9 Required', 0) }} vendors<br>
+                                <br>
+                                ✅ <strong>Classified:</strong> {{ nested.get('classified_count', 0) }} vendors<br>
+                                📁 <strong>Total Vendors:</strong> {{ nested.get('total_vendors', 0) }}
+
+                            {% elif action_type == 'report' %}
+                                <strong>✅ Step 3/3: Report Generated</strong><br><br>
+                                📊 <strong>Vendors in Report:</strong> {{ nested.get('vendors_count', 0) }}<br>
+                                📁 <strong>Tax Year:</strong> {{ nested.get('tax_year', 'N/A') }}
+
+                            {% else %}
+                                <strong>✅ 1099 Tracker Action Complete</strong><br><br>
+                                Action: {{ action_type }}
+                            {% endif %}
+
+                        {% elif action_result.get('tool_id') == 'directory_maker' %}
+                            <strong>✅ Directory Created</strong><br><br>
+                            📊 <strong>Entries Processed:</strong> {{ summary.get('entries_processed', 0) }}<br>
+                            📄 <strong>Pages Generated:</strong> {{ summary.get('pages_generated', 0) }}<br>
+                            📁 <strong>Directory Type:</strong> {{ summary.get('directory_type', 'N/A') | title }}<br>
+                            💾 <strong>Output Format:</strong> {{ summary.get('output_format', 'N/A') | upper }}
+
+                        {% else %}
+                            {{ summary }}
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Download Section -->
+                {% if download_urls and download_urls | length > 0 %}
+                <h5 class="mt-4"><i class="fas fa-download"></i> Download Files</h5>
+
+                {% for url_info in download_urls %}
+                <div class="file-card api-file-card">
+                    <div class="d-flex align-items-center">
+                        <div class="file-icon">
+                            {% if '.pdf' in url_info.filename.lower() %}
+                            <i class="fas fa-file-pdf text-danger"></i>
+                            {% elif '.xlsx' in url_info.filename.lower() or '.xls' in url_info.filename.lower() %}
+                            <i class="fas fa-file-excel text-success"></i>
+                            {% elif '.docx' in url_info.filename.lower() or '.doc' in url_info.filename.lower() %}
+                            <i class="fas fa-file-word text-primary"></i>
+                            {% else %}
+                            <i class="fas fa-file text-secondary"></i>
+                            {% endif %}
+                        </div>
+                        <div class="file-info flex-grow-1">
+                            <h5>{{ url_info.filename }}</h5>
+                            <div class="file-meta">
+                                <span class="badge bg-info">API Tool Output</span>
+                                <span class="badge bg-secondary ms-2">{{ action_result.get('tool_name', 'Tool Output') }}</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="{{ url_info.url }}" class="btn btn-primary" target="_blank">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <!-- Fallback: Try to extract download URL from result -->
+                {% if action_result.get('download_url') %}
+                <h5 class="mt-4"><i class="fas fa-download"></i> Download File</h5>
+                <div class="file-card api-file-card">
+                    <div class="d-flex align-items-center">
+                        <div class="file-icon">
+                            <i class="fas fa-file text-primary"></i>
+                        </div>
+                        <div class="file-info flex-grow-1">
+                            <h5>Generated File</h5>
+                            <div class="file-meta">
+                                <span class="badge bg-info">API Tool Output</span>
+                            </div>
+                        </div>
+                        <div>
+                            <a href="{{ action_result.get('download_url') }}" class="btn btn-primary" target="_blank">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endif %}
+
+                <!-- Actions -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-primary btn-lg me-3" onclick="location.href='/'">
+                        <i class="fas fa-redo"></i> Process Another File
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print Summary
+                    </button>
+                </div>
+                {% else %}
+                <!-- API Tool Failed -->
+                <div class="alert alert-danger mt-4">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Error</h5>
+                    <p>{{ action_result.get('error', 'Unknown error occurred') }}</p>
+                    {% if action_result.get('error_type') %}
+                    <small class="text-muted">Error Type: {{ action_result.get('error_type') }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary btn-lg" onclick="location.href='/'">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- ============================================ -->
+            <!-- TEMPLATE/AUTONOMOUS WORKFLOW RESULT (EXISTING) -->
+            <!-- ============================================ -->
+            {% elif execution_method in ['template_based', 'autonomous'] %}
+            {% if action_result.get('success') or result.get('success') %}
+            <div class="result-container">
+                <div class="success-header">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Workflow Complete!</h1>
+                    <p class="mb-0">Your documents have been generated successfully</p>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-card">
+                    <h4><i class="fas fa-info-circle"></i> Workflow Summary</h4>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <strong>Workflow Type:</strong><br>
+                            <span class="text-capitalize">{{ action_result.get('workflow_type', result.get('workflow_type', 'N/A'))|replace('_', ' ') }}</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Execution Method:</strong><br>
+                            <span class="text-capitalize">{{ result.get('execution_method', 'N/A')|replace('_', ' ') }}</span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>Generated:</strong><br>
+                            {% if result.get('timestamp') %}
+                                {{ result.get('timestamp').split('T')[0] }} {{ result.get('timestamp').split('T')[1].split('.')[0] }}
+                            {% else %}
+                                {{ action_result.get('timestamp', 'N/A') }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% if action_result.get('summary') %}
+                    <div class="row mt-3">
+                        {% if action_result.summary.get('tax_package_files') %}
+                        <div class="col-md-4">
+                            <strong>Tax Package Files:</strong><br>
+                            {{ action_result.summary.tax_package_files }}
+                        </div>
+                        {% endif %}
+                        {% if action_result.summary.get('engagement_letters') %}
+                        <div class="col-md-4">
+                            <strong>Engagement Letters:</strong><br>
+                            {{ action_result.summary.engagement_letters }}
+                        </div>
+                        {% endif %}
+                        <div class="col-md-4">
+                            <strong>Total Files:</strong><br>
+                            {{ action_result.summary.get('total_files', 0) }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Files Section -->
+                <h4 class="mt-4"><i class="fas fa-folder-open"></i> Generated Files</h4>
+
+                {% if action_result.get('generated_files') %}
+                    <!-- Files from generated_files list -->
+                    {% for file in action_result.generated_files %}
+                    <div class="file-card">
+                        <div class="d-flex align-items-center">
+                            <div class="file-icon">
+                                {% if file.get('format') == 'pdf' %}
+                                <i class="fas fa-file-pdf text-danger"></i>
+                                {% else %}
+                                <i class="fas fa-file-word text-primary"></i>
+                                {% endif %}
+                            </div>
+                            <div class="file-info flex-grow-1">
+                                <h5>{{ file.get('client_name', file.get('name', 'Document')) }}</h5>
+                                <div class="file-meta">
+                                    <i class="fas fa-file"></i> {{ file.get('path', '')|basename }}
+                                    {% if file.get('size') %}
+                                    <span class="ms-3">
+                                        <i class="fas fa-weight"></i> {{ (file.size / 1024)|round(1) }} KB
+                                    </span>
+                                    {% endif %}
+                                    {% if file.get('format') %}
+                                    <span class="ms-3">
+                                        <i class="fas fa-file-{{ 'pdf' if file.format == 'pdf' else 'word' }}"></i>
+                                        {{ file.format|upper }}
+                                    </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            <div>
+                                <a href="/download/{{ file.get('path', '') }}" class="btn btn-primary">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                {% elif action_result.get('files') %}
+                    <!-- Tax Package Files Structure -->
+                    {% if action_result.files.get('cover_letter') %}
+                    <h5 class="mt-3">Cover Letters</h5>
+                    {% for format, path in action_result.files.cover_letter.items() %}
+                    <div class="file-card">
+                        <div class="d-flex align-items-center">
+                            <div class="file-icon">
+                                {% if format == 'pdf' %}
+                                <i class="fas fa-file-pdf text-danger"></i>
+                                {% else %}
+                                <i class="fas fa-file-word text-primary"></i>
+                                {% endif %}
+                            </div>
+                            <div class="file-info flex-grow-1">
+                                <h5>Cover Letter ({{ format|upper }})</h5>
+                                <div class="file-meta">
+                                    <i class="fas fa-file"></i> {{ path|basename }}
+                                </div>
+                            </div>
+                            <div>
+                                <a href="/download/{{ path }}" class="btn btn-primary">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+
+                    {% if action_result.files.get('tax_forms') %}
+                    <h5 class="mt-3">Tax Forms</h5>
+                    {% for form_type, path in action_result.files.tax_forms.items() %}
+                    <div class="file-card">
+                        <div class="d-flex align-items-center">
+                            <div class="file-icon">
+                                <i class="fas fa-file-pdf text-danger"></i>
+                            </div>
+                            <div class="file-info flex-grow-1">
+                                <h5>{{ form_type|replace('_', ' ')|title }}</h5>
+                                <div class="file-meta">
+                                    <i class="fas fa-file"></i> {{ path|basename }}
+                                </div>
+                            </div>
+                            <div>
+                                <a href="/download/{{ path }}" class="btn btn-primary">
+                                    <i class="fas fa-download"></i> Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                {% endif %}
+
+                <!-- Output Directory -->
+                {% if action_result.get('output_directory') %}
+                <div class="alert alert-info mt-4">
+                    <i class="fas fa-folder"></i>
+                    <strong>Output Directory:</strong> {{ action_result.output_directory }}
+                </div>
+                {% endif %}
+
+                <!-- Manifest -->
+                {% if action_result.get('manifest_path') %}
+                <div class="mt-3">
+                    <a href="/download/{{ action_result.manifest_path }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-list"></i> Download Manifest
+                    </a>
+                </div>
+                {% endif %}
+
+                <!-- Actions -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-success btn-lg me-3" onclick="location.href='/'">
+                        <i class="fas fa-plus"></i> Create Another
+                    </button>
+                    <button class="btn btn-outline-secondary btn-lg" onclick="window.print()">
+                        <i class="fas fa-print"></i> Print Summary
+                    </button>
+                </div>
+            </div>
+
+            {% else %}
+            <!-- Error State within Action -->
+            <div class="result-container">
+                <div class="success-header" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+                    <div class="success-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h1>Workflow Failed</h1>
+                    <p class="mb-0">{{ action_result.get('error', 'Unknown error occurred') }}</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary btn-lg" onclick="location.href='/'">
+                        <i class="fas fa-redo"></i> Try Again
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <!-- Unknown execution method - show raw result -->
+            <div class="result-container">
+                <div class="success-header">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Action Complete</h1>
+                    <p class="mb-0">Request processed successfully</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <h5>Result Details:</h5>
+                    <pre>{{ result | tojson(indent=2) }}</pre>
+                </div>
+
+                <div class="text-center mt-4">
+                    <button class="btn btn-primary btn-lg" onclick="location.href='/'">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
+            {% else %}
+            <!-- ============================================ -->
+            <!-- FALLBACK: Original Structure (No Type) -->
+            <!-- ============================================ -->
+            <div class="result-container">
+                <div class="success-header">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Workflow Complete!</h1>
+                    <p class="mb-0">Your request has been processed successfully</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <h5>Result Details:</h5>
+                    <pre>{{ result | tojson(indent=2) }}</pre>
+                </div>
+
+                <!-- Actions -->
+                <div class="text-center mt-5">
+                    <button class="btn btn-success btn-lg me-3" onclick="location.href='/'">
+                        <i class="fas fa-home"></i> Back to Home
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
+        {% else %}
+            <!-- No Result Found -->
+            <div class="error-container">
+                <div class="error-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h1>Oops! Something went wrong</h1>
+                <p class="text-muted">{{ error or 'No result found. Please run a workflow first.' }}</p>
+                <a href="/" class="btn btn-primary btn-lg mt-4">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Copy answer to clipboard (for conversational mode)
+        function copyAnswer(button) {
+            const answerText = document.querySelector('.conversation-answer').textContent.trim();
+
+            // Remove the metadata section text
+            const metadataSection = document.querySelector('.answer-metadata');
+            const metadataText = metadataSection ? metadataSection.textContent.trim() : '';
+            const cleanAnswer = answerText.replace(metadataText, '').trim();
+
+            navigator.clipboard.writeText(cleanAnswer).then(() => {
+                // Visual feedback
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                alert('Failed to copy: ' + err);
+            });
+        }
+    </script>
+</body>
+</html>

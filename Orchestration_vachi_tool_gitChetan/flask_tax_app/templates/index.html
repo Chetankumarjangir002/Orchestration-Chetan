@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harshwal & Company - AI Tax Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+
+<body>
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>Harshwal AI</span>
+                </div>
+                <button class="new-chat-btn" onclick="startNewChat()">
+                    <i class="fas fa-plus"></i>
+                    New Chat
+                </button>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Quick Actions Section - ENHANCED WITH ALL TOOLS -->
+                <div class="quick-actions-section">
+                    <div class="sessions-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions-list">
+
+                        <!-- TAX TOOLS -->
+                        <div class="quick-actions-category">
+                            <div class="category-label">
+                                <i class="fas fa-file-invoice"></i>
+                                <span>Tax Tools</span>
+                            </div>
+
+                            <button class="quick-action-btn" onclick="quickAction('Generate engagement letter')"
+                                data-tooltip="Engagement Letters">
+                                <i class="fas fa-file-contract"></i>
+                                <span>Engagement Letters</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Create tax package')"
+                                data-tooltip="Tax Packages">
+                                <i class="fas fa-box"></i>
+                                <span>Tax Packages</span>
+                            </button>
+                            <!-- <button class="quick-action-btn" onclick="quickAction('Generate RRF letter of instruction')"
+                                data-tooltip="RRF Generator">
+                                <i class="fas fa-file-signature"></i>
+                                <span>RRF Generator</span>
+                            </button> -->
+                            <!-- </div> -->
+                            <button class="quick-action-btn" onclick="quickAction('Generate RRF letter of instruction')"
+                                data-tooltip="RRF Generator">
+                                <i class="fas fa-file-signature"></i>
+                                <span>RRF Generator</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="quickAction('Generate cover letter')"
+                                data-tooltip="Cover Letter Crafter">
+                                <i class="fas fa-envelope"></i>
+                                <span>Cover Letter</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="quickAction('Check RRF charity status')"
+                                data-tooltip="RRF Status Tracker">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span>RRF Status Check</span>
+                            </button>
+                        </div>
+
+                        <!-- ACCOUNTING TOOLS -->
+                        <div class="quick-actions-category">
+                            <div class="category-label">
+                                <i class="fas fa-calculator"></i>
+                                <span>Accounting Tools</span>
+                            </div>
+
+                            <button class="quick-action-btn" onclick="quickAction('Track 1099 vendors')"
+                                data-tooltip="1099 Tracker">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span>1099 Tracker</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Format Excel for Accufund')"
+                                data-tooltip="Accufund Formatter">
+                                <i class="fas fa-table"></i>
+                                <span>Accufund Formatter</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Compare general ledger')"
+                                data-tooltip="GL Comparison">
+                                <i class="fas fa-balance-scale"></i>
+                                <span>GL Comparison</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Create client directories')"
+                                data-tooltip="Directory Maker">
+                                <i class="fas fa-folder-plus"></i>
+                                <span>Directory Maker</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="quickAction('Prepare budget for my organization')"
+                                data-tooltip="Budget Preparation">
+                                <i class="fas fa-hand-holding-usd"></i>
+                                <span>Budget Preparation</span>
+                            </button>
+                        </div>
+
+                        <!-- AUDIT TOOLS -->
+                        <div class="quick-actions-category">
+                            <div class="category-label">
+                                <i class="fas fa-search"></i>
+                                <span>Audit Tools</span>
+                            </div>
+
+                            <button class="quick-action-btn" onclick="quickAction('Analyze capital expenditures')"
+                                data-tooltip="Capital Outlay">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Capital Outlay</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Check unrecorded liabilities')"
+                                data-tooltip="Audit Liability">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Audit Liability</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Analyze SOC-1 controls')"
+                                data-tooltip="SOC-1 Analysis">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>SOC-1 Analysis</span>
+                            </button>
+
+                            <button class="quick-action-btn" onclick="quickAction('Check my securities deposits')"
+                                data-tooltip="Securities Deposits">
+                                <i class="fas fa-coins"></i>
+                                <span>Securities Deposits</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="quickAction('Analyze R&M expenses')"
+                                data-tooltip="R&M Testwork">
+                                <i class="fas fa-wrench"></i>
+                                <span>R&M Testwork</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="quickAction('Analyze journal entries')"
+                                data-tooltip="JE Testwork">
+                                <i class="fas fa-book"></i>
+                                <span>JE Testwork</span>
+                            </button>
+                            <button class="quick-action-btn" onclick="quickAction('Analyze prepaid expenses')"
+                                data-tooltip="Prepaid Expense Analysis">
+                                <i class="fas fa-receipt"></i>
+                                <span>Prepaid Analysis</span>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="system-info">
+                    <i class="fas fa-robot"></i>
+                    <span>Meta-Llama-3.1-70B</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="chat-container">
+
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-content">
+                    <h1>AI-Powered Tax Assistant</h1>
+                    <div class="header-badges">
+                        <span class="badge badge-conversation">
+                            <i class="fas fa-comments"></i> Conversational
+                        </span>
+                        <span class="badge badge-action">
+                            <i class="fas fa-file-invoice"></i> Document Generation
+                        </span>
+                    </div>
+                </div>
+                <!-- NEW: Help Button -->
+                <button class="help-btn" onclick="toggleHelp()" title="User Guide & Help (Ctrl+H)"
+                    data-tooltip="User Guide">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+                <button class="clear-chat-btn" onclick="clearChat()" title="Clear Chat" data-tooltip="Clear Chat">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+
+            <!-- Welcome Screen (shown when no messages) -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h2>Welcome to Harshwal & Company AI</h2>
+                    <p>I can help you with tax preparation, document generation, and financial guidance.</p>
+
+                    <div class="example-prompts">
+                        <div class="prompt-category">
+                            <h4><i class="fas fa-question-circle"></i> Ask Questions</h4>
+                            <button class="example-btn" onclick="useExample('What is Form 990?')">
+                                What is Form 990?
+                            </button>
+                            <button class="example-btn" onclick="useExample('Explain engagement letters')">
+                                Explain engagement letters
+                            </button>
+                        </div>
+
+                        <div class="prompt-category">
+                            <h4><i class="fas fa-file-alt"></i> Generate Documents</h4>
+                            <button class="example-btn" onclick="useExample('Generate tax package for ABC Nonprofit')">
+                                Generate tax package for ABC Nonprofit
+                            </button>
+                            <button class="example-btn"
+                                onclick="useExample('Create engagement letters for my clients')">
+                                Create engagement letters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will appear here -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="typing-bubble">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <!-- File Upload Section (collapsible) -->
+                <div class="file-upload-section" id="fileUploadSection" style="display: none;">
+                    <div class="upload-header">
+                        <span><i class="fas fa-paperclip"></i> Upload Files (Optional)</span>
+                        <button class="close-upload" onclick="toggleFileUpload()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="upload-areas">
+                        <div class="upload-box" id="uploadBox">
+                            <input type="file" id="fileInput"
+                            accept=".xlsx,.xls,.csv,.pdf,.docx,.doc,.png,.jpg,.jpeg,.gif,.bmp,.txt,.md,.zip"
+                            style="display: none;">
+                                <!-- <input type="file" id="fileInput"
+                                accept=".xlsx,.xls,.csv,.pdf,.docx,.doc,.png,.jpg,.jpeg,.gif,.bmp,.txt,.md,.zip"
+                                style="display: none;"> -->
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click or drag your file here</p>
+                           <span class="file-types">Excel, CSV, PDF, Word, Images, Text, ZIP Archives</span>
+                        </div>
+                        <div class="uploaded-files" id="uploadedFiles"></div>
+                    </div>
+                </div>
+
+                <!-- Input Box -->
+                <div class="chat-input-container">
+                    <button class="attach-btn" onclick="toggleFileUpload()" title="Attach files">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+                    <textarea id="messageInput" placeholder="Ask a question or describe what you need..." rows="1"
+                        maxlength="2000"></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <div class="input-footer">
+                    <span class="char-count" id="charCount">0 / 2000</span>
+                    <span class="hint">Press Enter to send, Shift+Enter for new line</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+    <!-- NEW: Help Modal -->
+    <!-- NEW: Help Modal - Organized by Tool Categories -->
+    <div class="help-modal" id="helpModal" style="display: none;">
+        <div class="help-overlay" onclick="toggleHelp()"></div>
+        <div class="help-content">
+            <!-- Modal Header -->
+            <div class="help-header">
+                <h2><i class="fas fa-book-open"></i> User Guide</h2>
+                <button class="help-close-btn" onclick="toggleHelp()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="help-body">
+                <!-- Sidebar Navigation -->
+                <div class="help-sidebar">
+                    <button class="help-nav-btn active" onclick="showHelpSection('getting-started')">
+                        <i class="fas fa-rocket"></i> Getting Started
+                    </button>
+
+                    <!-- Tax Tools Category -->
+                    <div class="help-category-label">
+                        <i class="fas fa-file-invoice"></i> Tax Tools
+                    </div>
+                    <button class="help-nav-btn" onclick="showHelpSection('engagement-letters')">
+                        <i class="fas fa-file-contract"></i> Engagement Letters
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('tax-packages')">
+                        <i class="fas fa-box"></i> Tax Packages
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('rrf-generator')">
+                        <i class="fas fa-file-signature"></i> RRF Generator
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('cover-letter')">
+                        <i class="fas fa-envelope"></i> Cover Letter
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('rrf-status-tracker')">
+                        <i class="fas fa-clipboard-check"></i> RRF Status Tracker
+                    </button>
+                    <!-- <button class="help-nav-btn" onclick="showHelpSection('1099-tracker')">
+                        <i class="fas fa-file-invoice-dollar"></i> 1099 Tracker
+                    </button> -->
+
+                    <!-- Accounting Tools Category -->
+                    <div class="help-category-label">
+                        <i class="fas fa-calculator"></i> Accounting Tools
+                    </div>
+                    <button class="help-nav-btn" onclick="showHelpSection('1099-tracker')">
+                        <i class="fas fa-file-invoice-dollar"></i> 1099 Tracker
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('accufund-formatter')">
+                        <i class="fas fa-table"></i> Accufund Formatter
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('gl-comparison')">
+                        <i class="fas fa-balance-scale"></i> GL Comparison
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('directory-maker')">
+                        <i class="fas fa-folder-plus"></i> Directory Maker
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('budget-preparation')">
+                        <i class="fas fa-hand-holding-usd"></i> Budget Preparation
+                    </button>
+
+                    <!-- Audit Tools Category -->
+                    <div class="help-category-label">
+                        <i class="fas fa-search"></i> Audit Tools
+                    </div>
+                    <button class="help-nav-btn" onclick="showHelpSection('capital-outlay')">
+                        <i class="fas fa-chart-line"></i> Capital Outlay
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('audit-liability')">
+                        <i class="fas fa-exclamation-triangle"></i> Audit Liability
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('soc1-analysis')">
+                        <i class="fas fa-shield-alt"></i> SOC-1 Analysis
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('securities-deposits')">
+                        <i class="fas fa-coins"></i> Securities Deposits
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('rm-testwork')">
+                        <i class="fas fa-wrench"></i> R&M Testwork
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('je-testwork')">
+                        <i class="fas fa-book"></i> JE Testwork
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('prepaid-analysis')">
+                        <i class="fas fa-receipt"></i> Prepaid Analysis
+                    </button>
+                    <!-- <button class="help-nav-btn" onclick="showHelpSection('rrf-generator')">
+                        <i class="fas fa-file-signature"></i> RRF Generator
+                    </button> -->
+
+                    <!-- General Sections -->
+                    <div class="help-category-label">
+                        <i class="fas fa-info-circle"></i> General
+                    </div>
+                    <button class="help-nav-btn" onclick="showHelpSection('file-formats')">
+                        <i class="fas fa-file-excel"></i> File Formats
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('troubleshooting')">
+                        <i class="fas fa-tools"></i> Troubleshooting
+                    </button>
+                    <button class="help-nav-btn" onclick="showHelpSection('shortcuts')">
+                        <i class="fas fa-keyboard"></i> Shortcuts
+                    </button>
+                </div>
+
+                <!-- Content Area -->
+                <div class="help-main">
+                    <!-- Getting Started -->
+                    <div id="help-getting-started" class="help-section active">
+                        <h3>Getting Started with Vachi.ai</h3>
+                        <p>Welcome! Vachi.ai automates tax packages, engagement letters, and audit workflows.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-lightbulb"></i> Quick Start</h4>
+                            <ol>
+                                <li>Choose a workflow from Quick Actions or type your request</li>
+                                <li>Upload required Excel files when prompted</li>
+                                <li>Follow conversational prompts for details</li>
+                                <li>Download your generated documents</li>
+                            </ol>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-list"></i> Available Tools by Category</h4>
+
+                            <div style="margin-bottom: 20px;">
+                                <strong style="color: #413178; font-size: 16px;">📋 Tax Tools:</strong>
+                                <ul style="margin-top: 8px;">
+                                    <li><strong>Engagement Letters:</strong> Generate professional client engagement
+                                        letters</li>
+                                    <li><strong>Tax Packages:</strong> Create complete tax documentation packages
+                                    </li>
+                                    <li><strong>1099 Tracker:</strong> Track and report 1099-eligible vendors</li>
+                                    <li><strong>RRF Generator:</strong> Generate Letter of Instruction from RRF-1 forms
+                                    </li> <!-- ← ADD THIS LINE -->
+                                    <li><strong>Cover Letter Crafter:</strong> Generate professional tax return cover
+                                        letters</li>
+                                    <li><strong>RRF Status Tracker:</strong> Check charity registration status for
+                                        multiple EINs</li>
+                                </ul>
+                            </div>
+
+                            <div style="margin-bottom: 20px;">
+                                <strong style="color: #413178; font-size: 16px;">🧮 Accounting Tools:</strong>
+                                <ul style="margin-top: 8px;">
+                                    <li><strong>Accufund Formatter:</strong> Format Excel files for Accufund import
+                                    </li>
+                                    <li><strong>GL Comparison:</strong> Compare general ledger data across periods
+                                    </li>
+                                    <li><strong>Directory Maker:</strong> Create organized directory structures</li>
+                                    <li><strong>Budget Preparation:</strong> AI-powered budget preparation with MongoDB storage</li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <strong style="color: #413178; font-size: 16px;">🔍 Audit Tools:</strong>
+                                <ul style="margin-top: 8px;">
+                                    <li><strong>Capital Outlay:</strong> Analyze capital expenditures for audits
+                                    </li>
+                                    <li><strong>Audit Liability:</strong> Identify unrecorded liabilities</li>
+                                    <li><strong>SOC-1 Analysis:</strong> Analyze SOC-1 process controls</li>
+                                    <li><strong>Securities Deposits:</strong> AI-powered analysis of securities deposits
+                                    </li>
+                                    <li><strong>R&M Testwork:</strong> Test repair & maintenance for capitalization</li>
+                                    <li><strong>JE Testwork:</strong> AI-powered journal entry risk analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAX TOOLS SECTIONS -->
+
+                    <!-- Engagement Letters -->
+                    <div id="help-engagement-letters" class="help-section">
+                        <h3>Engagement Letters</h3>
+                        <div class="help-badge">Tax Tool</div>
+
+                        <p>Generate professional engagement letters for clients automatically from Excel data.</p>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Start the Workflow</h4>
+                                    <p>Click "Engagement Letters" in Quick Actions or type "generate engagement
+                                        letter"
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Upload Client List</h4>
+                                    <p>Upload Excel with client information (Name, Address, City, State, ZIP, Tax
+                                        Year,
+                                        Fee)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Select Client Type</h4>
+                                    <p>Choose: 1) Nonprofit 2) Business 3) Individual</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Select Firm</h4>
+                                    <p>Choose: 1) Harshwal & Company 2) Blue Arrow Group</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Download Documents</h4>
+                                    <p>Click download link to get your engagement letters</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Ensure your Excel has all required columns for best results.
+                        </div>
+                    </div>
+
+                    <!-- Tax Packages -->
+                    <div id="help-tax-packages" class="help-section">
+                        <h3>Tax Packages</h3>
+                        <div class="help-badge">Tax Tool</div>
+
+                        <p>Generate complete tax documentation packages with cover letters and forms.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-list-ol"></i> Process:</h4>
+                            <ol>
+                                <li>Say "create tax package"</li>
+                                <li>Upload client data Excel file</li>
+                                <li>Select client type (Nonprofit/Business/Individual)</li>
+                                <li>Select firm branding</li>
+                                <li>Choose draft type (Preliminary/Revised/Final)</li>
+                                <li>Download complete package</li>
+                            </ol>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-alt"></i> Package Includes:</h4>
+                            <ul>
+                                <li>Professional cover letter</li>
+                                <li>Form 990 or 1120 (based on client type)</li>
+                                <li>Required schedules</li>
+                                <li>Supporting documentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="help-rrf-generator" class="help-section">
+                        <h3>RRF Generator</h3>
+                        <div class="help-badge">Tax Tool</div>
+
+                        <p>Automatically generate professional Letter of Instruction from RRF-1 PDF forms by extracting
+                            data and populating Word templates with automatic fee calculation.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-magic"></i> What It Does:</h4>
+                            <ul>
+                                <li>Extracts data from RRF-1 PDF forms (signing person, client name, revenue, etc.)</li>
+                                <li>Calculates IRS filing fee based on revenue tier</li>
+                                <li>Fills Word template with extracted data</li>
+                                <li>Applies professional formatting (Book Antiqua font)</li>
+                                <li>Generates ready-to-send Letter of Instruction</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload RRF-1 PDF Form</h4>
+                                    <p>Upload the completed RRF-1 PDF form with client data</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Upload Word Template</h4>
+                                    <p>Upload Letter of Instruction template with placeholders</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Set Approval Date (Optional)</h4>
+                                    <p>Specify approval/filing date or use current date</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System extracts data from PDF and fills the Word template automatically</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Download Letter</h4>
+                                    <p>Get professionally formatted Letter of Instruction ready for client</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-code"></i> Template Placeholders:</h4>
+                            <p>Your Word template should include these placeholders (system auto-fills them):</p>
+                            <ul>
+                                <li><code>&lt;&lt;Date&gt;&gt;</code> - Current date (auto-filled)</li>
+                                <li><code>&lt;&lt;Signing Person&gt;&gt;</code> - Full name of authorized signer</li>
+                                <li><code>&lt;&lt;Title&gt;&gt;</code> - Title/position of signer</li>
+                                <li><code>&lt;&lt;Client Name&gt;&gt;</code> - Organization name</li>
+                                <li><code>&lt;&lt;Address&gt;&gt;</code> - Full mailing address (Line 1 + Line 2)</li>
+                                <li><code>&lt;&lt;First Name&gt;&gt;</code> - First name only of signer</li>
+                                <li><code>&lt;&lt;Fee&gt;&gt;</code> - Auto-calculated IRS filing fee</li>
+                                <li><code>&lt;&lt;Fiscal Year&gt;&gt;</code> - Tax/fiscal year</li>
+                                <li><code>&lt;&lt;Date1&gt;&gt;</code> - Approval date from input</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-dollar-sign"></i> Fee Schedule (Auto-Calculated):</h4>
+                            <p>The system automatically calculates the correct IRS filing fee based on total revenue:
+                            </p>
+                            <table style="width: 100%; margin-top: 12px; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: var(--gray-100);">
+                                        <th style="padding: 8px; text-align: left; border: 1px solid var(--gray-300);">
+                                            Revenue Range</th>
+                                        <th style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            Filing Fee</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">Under $50K</td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $25</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$50K - $99,999</td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $50</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$100K - $249,999
+                                        </td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $75</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$250K - $999,999
+                                        </td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $100</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$1M - $4.99M</td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $200</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$5M - $19.99M</td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $400</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$20M - $99.99M</td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $800</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$100M - $499.99M
+                                        </td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 8px; border: 1px solid var(--gray-300);">$500M+</td>
+                                        <td style="padding: 8px; text-align: right; border: 1px solid var(--gray-300);">
+                                            $1,200</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-palette"></i> Automatic Formatting:</h4>
+                            <ul>
+                                <li><strong>Font:</strong> Book Antiqua applied to all text</li>
+                                <li><strong>Bold formatting:</strong> "Note:" paragraphs automatically bolded</li>
+                                <li><strong>Date highlighting:</strong> Filing dates bolded in special paragraphs</li>
+                                <li><strong>Professional appearance:</strong> Consistent formatting throughout</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Fee is automatically calculated based on total revenue using IRS
+                            fee schedule tiers. No manual calculation needed!
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Required PDF Data:</h4>
+                            <p>The RRF-1 PDF should contain these fields (system auto-extracts):</p>
+                            <ul>
+                                <li>Signing Person (authorized signer name)</li>
+                                <li>Title (signer's position)</li>
+                                <li>Client Name (organization name)</li>
+                                <li>Address Line 1 (street address)</li>
+                                <li>Address Line 2 (suite/apt - optional)</li>
+                                <li>Fiscal Year (tax year)</li>
+                                <li>Total Revenue (for fee calculation)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> Ensure your Word template uses the exact placeholder format (e.g.,
+                            <code>&lt;&lt;Date&gt;&gt;</code> not <code>{Date}</code>) for proper replacement.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Generate RRF letter of instruction"</li>
+                                <li>"Create Form 990 letter from RRF-1 PDF"</li>
+                                <li>"Process RRF-1 form with my template"</li>
+                                <li>"Fill RRF template with PDF data"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div id="help-cover-letter" class="help-section">
+                        <h3>Cover Letter Crafter</h3>
+                        <div class="help-badge">Tax Tool</div>
+
+                        <p>Generate professional tax return cover letters from Excel data containing Form 990
+                            instructions. Automatically processes applicable sections and formats them with proper
+                            styling.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-magic"></i> What It Does:</h4>
+                            <ul>
+                                <li>Processes Excel files with Form 990 instruction data</li>
+                                <li>Filters rows based on Applicability status</li>
+                                <li>Groups instructions by header with bullet points</li>
+                                <li>Handles Excel typo: "Confirm Applicabilty" (missing 'i')</li>
+                                <li>Applies professional formatting (Palatino Linotype, 11pt, Dark Blue)</li>
+                                <li>Generates DOCX or PDF output based on user choice</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload Excel File</h4>
+                                    <p>Upload Excel file containing Form 990 instruction data (11 columns)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Provide Client Details</h4>
+                                    <p>Enter client name, draft type, and tax year</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Select Output Format</h4>
+                                    <p>Choose between DOCX (Word) or PDF output</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System processes applicable rows, groups by header, applies formatting</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Download Cover Letter</h4>
+                                    <p>Get professionally formatted cover letter ready for client</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Excel Structure Required:</h4>
+                            <p>Your Excel file must have these 11 columns:</p>
+                            <ul>
+                                <li><code>S. No.</code> - Serial number</li>
+                                <li><code>Form</code> - Form number (e.g., 990)</li>
+                                <li><code>Part</code> - Form part</li>
+                                <li><code>Line</code> - Line number</li>
+                                <li><code>Topic</code> - Topic description</li>
+                                <li><code>Applicability</code> - "Applicable" or other</li>
+                                <li><code>Prefill Status</code> - "Prefilled", "Data Required", or "Unknown"</li>
+                                <li><code>Header</code> - Section header for grouping</li>
+                                <li><code>Instruction – Prefilled</code> - Instruction for prefilled items</li>
+                                <li><code>Instruction – Data Required</code> - Instruction for data required items</li>
+                                <li><code>Instruction – Applicability Unknown</code> - Instruction for unknown items
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-cogs"></i> Processing Rules:</h4>
+                            <ul>
+                                <li><strong>Only processes rows</strong> where
+                                    <code>Applicability == "Applicable"</code>
+                                </li>
+                                <li><strong>Selects instruction</strong> based on <code>Prefill Status</code> value</li>
+                                <li><strong>Groups by Header</strong> - Multiple instructions under same header become
+                                    bullet points</li>
+                                <li><strong>Handles typo</strong> - Works with "Confirm Applicabilty" (missing 'i')</li>
+                                <li><strong>Replaces placeholders</strong> - [Client Name], tax year references</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-palette"></i> Automatic Formatting:</h4>
+                            <ul>
+                                <li><strong>Font:</strong> Palatino Linotype, 11pt</li>
+                                <li><strong>Color:</strong> Dark Blue (#003366)</li>
+                                <li><strong>Alignment:</strong> Justified text for instructions</li>
+                                <li><strong>Margins:</strong> 1.0 inch left/right (wider than default)</li>
+                                <li><strong>Numbering:</strong> Sequential sections (1., 2., 3., ...)</li>
+                                <li><strong>Sub-items:</strong> Letter bullets (a), b), c), ...) when grouped</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file"></i> Output Options:</h4>
+                            <ul>
+                                <li><strong>DOCX:</strong> Editable Word document with full formatting</li>
+                                <li><strong>PDF:</strong> Fixed PDF format for distribution</li>
+                            </ul>
+                            <p><strong>Filename format:</strong>
+                                <code>{CLIENT_SHORT}_Cover_Letter_{MM.DD.YYYY}.{format}</code>
+                            </p>
+                            <p><strong>Example:</strong> <code>ABC_Cover_Letter_01.19.2025.docx</code></p>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Generate cover letter for ABC Nonprofit"</li>
+                                <li>"Create tax return cover letter for 2023"</li>
+                                <li>"Generate Form 990 cover letter in PDF format"</li>
+                                <li>"Create preliminary draft cover letter"</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Required Parameters:</h4>
+                            <ul>
+                                <li><strong>file:</strong> Excel file with instruction data</li>
+                                <li><strong>client_name:</strong> Client/organization name (e.g., "ABC Nonprofit")</li>
+                                <li><strong>draft_type:</strong> One of:
+                                    <ul style="margin-top: 8px;">
+                                        <li>"Preliminary Draft" (default)</li>
+                                        <li>"Revised Draft"</li>
+                                        <li>"Final Package"</li>
+                                    </ul>
+                                </li>
+                                <li><strong>tax_year:</strong> Tax year (e.g., "2023")</li>
+                                <li><strong>format:</strong> Output format ("docx" or "pdf")</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> The tool automatically generates a client short name from the full
+                            name by taking the first letter of each word (e.g., "ABC Nonprofit Corporation" → "ABC").
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> Ensure your Excel file follows the exact column structure. Missing
+                            columns will cause processing errors.
+                        </div>
+                    </div>
+                    <!-- ADD THIS NEW SECTION (after prepaid-analysis help section): -->
+
+                    <!-- RRF Status Tracker -->
+                    <div id="help-rrf-status-tracker" class="help-section">
+                        <h3>RRF Status Tracker</h3>
+                        <div class="help-badge">Tax Tool</div>
+
+                        <p>Automatically check charity registration status for multiple EINs from Excel file and update
+                            Monday.com board items with results.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-magic"></i> What It Does:</h4>
+                            <ul>
+                                <li>Reads EIN numbers from Excel file</li>
+                                <li>Checks registration status via charity database API</li>
+                                <li>Generates updated Excel with status results</li>
+                                <li>Optionally updates Monday.com board items</li>
+                                <li>Flags expired, revoked, or inactive registrations</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload Excel File</h4>
+                                    <p>Upload Excel file containing "EIN Number" column with charity EINs</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System checks registration status for each EIN</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Monday.com Update (Optional)</h4>
+                                    <p>Updates Monday.com board items with status if enabled</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Download Report</h4>
+                                    <p>Get Excel file with updated status for all EINs</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required Excel Structure:</h4>
+                            <p>Your Excel file must contain:</p>
+                            <ul>
+                                <li><strong>EIN Number</strong> - Column with charity EINs (format: XX-XXXXXXX)</li>
+                            </ul>
+                            <p><strong>Optional columns:</strong> Organization Name, Address, City, State</p>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-flag"></i> Status Types:</h4>
+                            <ul>
+                                <li><strong>Active:</strong> Charity is currently registered</li>
+                                <li><strong>Expired:</strong> Registration has expired</li>
+                                <li><strong>Revoked:</strong> Registration has been revoked</li>
+                                <li><strong>Inactive:</strong> Charity is no longer active</li>
+                                <li><strong>Not Found:</strong> EIN not found in database</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Output File:</h4>
+                            <p>Generated Excel file includes:</p>
+                            <ul>
+                                <li>Original EIN Number column</li>
+                                <li>Registration Status (Active/Expired/Revoked/etc.)</li>
+                                <li>Last Checked Date</li>
+                                <li>Organization Name (if found)</li>
+                                <li>Status Notes/Comments</li>
+                            </ul>
+                            <p><strong>Filename:</strong> clients_updated_TASKID.xlsx</p>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Enable Monday.com integration to automatically update your project
+                            management board with compliance status for tracking and follow-up.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Check RRF status for all EINs in my Excel file"</li>
+                                <li>"Verify charity registration status"</li>
+                                <li>"Update Monday.com with RRF compliance status"</li>
+                                <li>"Check if charities are registered"</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-sliders-h"></i> Optional Parameters:</h4>
+                            <ul>
+                                <li><strong>update_monday:</strong> true/false (default: true) - Update Monday.com board
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> Ensure EINs are in correct format (XX-XXXXXXX). Invalid EINs will be
+                            flagged in the output report.
+                        </div>
+                    </div>
+                    <!-- 1099 Tracker -->
+                    <div id="help-1099-tracker" class="help-section">
+                        <h3>1099 Tracker</h3>
+                        <div class="help-badge accounting">Accounting Tool</div>
+
+                        <p>Automatically categorize vendors and track 1099 reporting requirements.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-cogs"></i> How It Works:</h4>
+                            <ol>
+                                <li>Upload vendor list with payment data (Excel)</li>
+                                <li>System categorizes each vendor:
+                                    <ul style="margin-top: 8px;">
+                                        <li><strong>1099-Eligible:</strong> Requires 1099 reporting</li>
+                                        <li><strong>Non-Reportable:</strong> No 1099 needed (corporations, etc.)
+                                        </li>
+                                        <li><strong>W-9 Required:</strong> Missing tax information</li>
+                                    </ul>
+                                </li>
+                                <li>Download comprehensive report</li>
+                            </ol>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required Columns:</h4>
+                            <ul>
+                                <li>Vendor Name</li>
+                                <li>Payment Amount</li>
+                                <li>Vendor Type (optional - auto-detected)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ACCOUNTING TOOLS SECTIONS -->
+
+                    <!-- Accufund Formatter -->
+                    <div id="help-accufund-formatter" class="help-section">
+                        <h3>Accufund Formatter</h3>
+                        <div class="help-badge accounting">Accounting Tool</div>
+
+                        <p>Format Excel files for seamless import into Accufund accounting system.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-magic"></i> What It Does:</h4>
+                            <ul>
+                                <li>Adds required Accufund columns</li>
+                                <li>Formats data to Accufund specifications</li>
+                                <li>Validates data integrity</li>
+                                <li>Generates import-ready file</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload Excel File</h4>
+                                    <p>Upload your general ledger or transaction data</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System adds Accufund-required columns and formatting</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Download Formatted File</h4>
+                                    <p>Get import-ready Excel file for Accufund</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GL Comparison -->
+                    <div id="help-gl-comparison" class="help-section">
+                        <h3>GL Comparison</h3>
+                        <div class="help-badge accounting">Accounting Tool</div>
+
+                        <p>Compare general ledger data across different periods or systems.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-exchange-alt"></i> Use Cases:</h4>
+                            <ul>
+                                <li>Month-to-month GL comparisons</li>
+                                <li>Year-over-year analysis</li>
+                                <li>System migration validation</li>
+                                <li>Account reconciliation</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Required Files:</h4>
+                            <ul>
+                                <li>First GL Excel file (Period 1)</li>
+                                <li>Second GL Excel file (Period 2)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Ensure both files have consistent account numbering and
+                            structure.
+                        </div>
+                    </div>
+
+                    <!-- Directory Maker -->
+                    <div id="help-directory-maker" class="help-section">
+                        <h3>Directory Maker</h3>
+                        <div class="help-badge accounting">Accounting Tool</div>
+
+                        <p>Automatically create organized directory structures for client files.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-folder-tree"></i> Features:</h4>
+                            <ul>
+                                <li>Creates standardized folder structures</li>
+                                <li>Supports multiple client setup at once</li>
+                                <li>Customizable naming conventions</li>
+                                <li>Year-based organization</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-sitemap"></i> Typical Structure Created:</h4>
+                            <pre style="background: #f3f4f6; padding: 12px; border-radius: 6px; font-size: 13px;">
+Client_Name_2024/
+├── Financial_Statements/
+├── Tax_Returns/
+├── Workpapers/
+├── Correspondence/
+└── Supporting_Documents/
+                        </pre>
+                        </div>
+                    </div>
+                    <!-- Budget Preparation -->
+                    <div id="help-budget-preparation" class="help-section">
+                        <h3>Budget Preparation Assistance</h3>
+                        <div class="help-badge accounting">Accounting Tool</div>
+
+                        <p>AI-powered budget preparation and management system with MongoDB storage, automated
+                            calculations, and Google Gemini recommendations for nonprofits, businesses, and government
+                            organizations.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-magic"></i> What It Does:</h4>
+                            <ul>
+                                <li>Detailed budget preparation with prior year analysis and actual expense comparison
+                                </li>
+                                <li>Lump sum allocation based on proportional distribution of prior year spending</li>
+                                <li>Automated carryover calculations (unused budget from prior year)</li>
+                                <li>AI-powered budget recommendations using Google Gemini</li>
+                                <li>MongoDB-backed persistence with comprehensive audit trail</li>
+                                <li>Client and user management</li>
+                                <li>GridFS file storage for uploaded budget data</li>
+                                <li>Professional Excel export with formatted reports</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-route"></i> Two Methods:</h4>
+                            <ul>
+                                <li><strong>Detailed Method:</strong> Analyzes prior year budget, actual expenses,
+                                    calculates carryover, and proposes budget with inflation adjustments</li>
+                                <li><strong>Lump Sum Method:</strong> Allocates a total funding amount proportionally
+                                    based on prior year spending patterns</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload Files</h4>
+                                    <p>Upload 1-2 Excel files: Prior Year Budget (required for lump sum, optional for
+                                        detailed) and/or GL Transaction Data (optional, enhances accuracy)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Provide Budget Details</h4>
+                                    <p>Enter client name, preparer name, budget period (e.g., "FY 2024-2025")</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Select Method</h4>
+                                    <p>Choose "Detailed" (default) or "Lump Sum" method</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Set Parameters (Optional)</h4>
+                                    <p>Adjust inflation rate (%), planned adjustments, or total funding (for lump sum)
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>AI Processing</h4>
+                                    <p>System analyzes data, calculates carryover, applies inflation, generates AI
+                                        recommendations</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <h4>Download Excel Report</h4>
+                                    <p>Get professionally formatted budget workbook with AI insights</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Excel Requirements:</h4>
+                            <p><strong>Prior Year Budget File</strong> (optional for detailed, required for lump sum):
+                            </p>
+                            <ul>
+                                <li>GL Account details / Program Name / Department (account identifier)</li>
+                                <li>Budget / Prior Year Budget / Amount (budget amount)</li>
+                            </ul>
+
+                            <p><strong>GL Transaction Data File</strong> (optional, enhances accuracy):</p>
+                            <ul>
+                                <li>Head / GL Account / Account (account identifier)</li>
+                                <li>Amount / Debit / Expense (transaction amount)</li>
+                            </ul>
+
+                            <p><strong>Manual Data Entry:</strong> Supported if no files available</p>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-calculator"></i> Detailed Method Logic:</h4>
+                            <ul>
+                                <li><strong>Carryover Calculation:</strong> (Prior Year Budget - Actual Expenses),
+                                    minimum 0</li>
+                                <li><strong>Base Calculation:</strong> Maximum of (Actual Expenses × 1.05) or Prior Year
+                                    Budget</li>
+                                <li><strong>Proposed Budget:</strong> (Base + Carryover) × (1 + Inflation Rate)</li>
+                                <li><strong>Reclass Budget:</strong> Manual adjustments (must sum to zero)</li>
+                                <li><strong>Final Proposed Budget:</strong> Proposed Budget + Reclass Budget</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-percent"></i> Lump Sum Method Logic:</h4>
+                            <ul>
+                                <li>Analyzes prior year spending patterns</li>
+                                <li>Calculates proportional allocation: (Item Budget / Total Budget) × Total Funding
+                                </li>
+                                <li>Distributes total funding amount across all line items</li>
+                                <li>Ensures sum equals exactly the total funding amount</li>
+                                <li>Applies rounding adjustments to largest item to handle residuals</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Excel Output Contains:</h4>
+                            <ul>
+                                <li><strong>Header Section:</strong> Client Name, Prepared By, Budget Period</li>
+                                <li><strong>Line Items:</strong> All budget line items with 7 columns:
+                                    <ul style="margin-top: 8px;">
+                                        <li>GL Account details</li>
+                                        <li>Prior Year Budget</li>
+                                        <li>Actual Expenses</li>
+                                        <li>Carryover</li>
+                                        <li>Proposed Budget</li>
+                                        <li>Reclass Budget (adjustments)</li>
+                                        <li>Final Proposed Budget</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Total Row:</strong> Sum of all line items</li>
+                                <li><strong>Formatting:</strong> Professional Excel styling with bold headers, gray
+                                    fill, currency formatting</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-brain"></i> AI-Powered Recommendations:</h4>
+                            <p>Google Gemini analyzes your budget data and provides:</p>
+                            <ul>
+                                <li>Spending pattern analysis (trends from prior year)</li>
+                                <li>Budget allocation recommendations</li>
+                                <li>Opportunities for savings or reallocation</li>
+                                <li>Justification and reasoning for recommendations</li>
+                                <li>Consideration of inflation and planned adjustments</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Prepare a budget for ABC Nonprofit for FY 2025"</li>
+                                <li>"Create detailed budget with 3% inflation adjustment"</li>
+                                <li>"Allocate $500,000 based on prior year spending"</li>
+                                <li>"Generate budget proposal with carryover analysis"</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-sliders-h"></i> Optional Parameters:</h4>
+                            <ul>
+                                <li><strong>client_name:</strong> Organization name (e.g., "ABC Nonprofit")</li>
+                                <li><strong>user_name:</strong> Preparer name (e.g., "John Doe")</li>
+                                <li><strong>budget_period:</strong> Fiscal year (e.g., "FY 2024-2025")</li>
+                                <li><strong>inflation_rate:</strong> Percentage (e.g., 3.0 for 3%)</li>
+                                <li><strong>planned_adjustments:</strong> Notes (e.g., "Increase IT budget by 10%")</li>
+                                <li><strong>method:</strong> "detailed" (default) or "lump_sum"</li>
+                                <li><strong>total_funding:</strong> Dollar amount (required for lump_sum method)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Upload both Prior Year Budget and GL Transaction Data for the most
+                            accurate budget recommendations. The system automatically calculates carryover and applies
+                            5% growth to actual expenses where appropriate.
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> For lump sum method, total funding is required. Ensure your prior
+                            year budget file has consistent account naming for accurate proportional allocation.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-database"></i> MongoDB Features:</h4>
+                            <ul>
+                                <li>Comprehensive audit trail (creation, updates, downloads)</li>
+                                <li>Budget status tracking (draft, in_progress, review, approved, finalized)</li>
+                                <li>Client and user management</li>
+                                <li>File storage via GridFS</li>
+                                <li>Historical budget tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- AUDIT TOOLS SECTIONS -->
+
+                    <!-- Capital Outlay -->
+                    <div id="help-capital-outlay" class="help-section">
+                        <h3>Capital Outlay Analysis</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>Analyze capital expenditures from GL to identify items requiring audit attention.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-search-dollar"></i> Analysis Includes:</h4>
+                            <ul>
+                                <li>Capital vs. operating expense classification</li>
+                                <li>Threshold analysis</li>
+                                <li>Depreciation calculation verification</li>
+                                <li>Asset categorization</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Required File:</h4>
+                            <p>General Ledger or Trial Balance Excel file with capital accounts</p>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> Ensure capital asset accounts are clearly labeled in your GL.
+                        </div>
+                    </div>
+
+                    <!-- Audit Liability -->
+                    <div id="help-audit-liability" class="help-section">
+                        <h3>Audit Liability Check</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>Identify potential unrecorded liabilities by analyzing AP aging data.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-exclamation-circle"></i> What It Detects:</h4>
+                            <ul>
+                                <li>Invoices received but not recorded</li>
+                                <li>Services received but not invoiced</li>
+                                <li>Accrual requirements</li>
+                                <li>Cut-off testing anomalies</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload AP Aging</h4>
+                                    <p>Upload Accounts Payable aging report (Excel)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Automated Analysis</h4>
+                                    <p>System identifies potential unrecorded liabilities</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Download Report</h4>
+                                    <p>Get detailed report with flagged items</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOC-1 Analysis -->
+                    <div id="help-soc1-analysis" class="help-section">
+                        <h3>SOC-1 Process Control Analysis</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>Analyze SOC-1 process controls and generate audit workpapers.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-shield-check"></i> Analysis Components:</h4>
+                            <ul>
+                                <li>OCR text extraction from documents</li>
+                                <li>Control design assessment</li>
+                                <li>Operating effectiveness evaluation</li>
+                                <li>Exception identification</li>
+                                <li>Compensating controls review</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Required File:</h4>
+                            <p>Process control data Excel file with control descriptions and test results</p>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Accepted Files:</h4>
+                            <ul>
+                                <li><strong>PDF:</strong> Control documentation, audit reports</li>
+                                <li><strong>Word (DOCX):</strong> Control descriptions, procedures</li>
+                                <li><strong>Excel:</strong> Control matrices, test results</li>
+                                <li><strong>Images (PNG, JPG):</strong> Scanned documents, screenshots</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Include control IDs, descriptions, and test outcomes for
+                            comprehensive analysis.
+                        </div>
+                    </div>
+
+                    <!-- ⭐ NEW: Securities Deposits -->
+                    <div id="help-securities-deposits" class="help-section">
+                        <h3>Securities Deposits Analysis</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>AI-powered comprehensive analysis of securities deposits for audit purposes with aging,
+                            interest calculations, and compliance tracking.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-chart-bar"></i> Analysis Features:</h4>
+                            <ul>
+                                <li><strong>Aging Analysis:</strong> Track deposit aging with compliance monitoring</li>
+                                <li><strong>Interest Calculations:</strong> Automated interest accrual computations</li>
+                                <li><strong>Unclaimed Deposits:</strong> Identify dormant/unclaimed deposits</li>
+                                <li><strong>Exception Reporting:</strong> Flag compliance issues and anomalies</li>
+                                <li><strong>Audit Program Generation:</strong> Customized by organization type</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload Deposit Data</h4>
+                                    <p>Upload securities deposit file (Excel, CSV, or PDF)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Select Analysis Type</h4>
+                                    <p>Choose: Aging, Interest, Unclaimed, or All (comprehensive)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Organization Type</h4>
+                                    <p>Select: NPO, Government, or Commercial</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Download Excel Report</h4>
+                                    <p>Get comprehensive multi-sheet Excel analysis</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Excel Report Includes:</h4>
+                            <ul>
+                                <li><strong>Summary Sheet:</strong> Overview with key metrics and session info</li>
+                                <li><strong>Aging Analysis:</strong> Complete aging breakdown with risk color-coding
+                                </li>
+                                <li><strong>Interest Calculations:</strong> Interest accruals with totals</li>
+                                <li><strong>Raw Data:</strong> Original deposit data for reference</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required Data Columns:</h4>
+                            <ul>
+                                <li>Account Number or Deposit ID</li>
+                                <li>Customer/Entity Name</li>
+                                <li>Deposit Amount</li>
+                                <li>Deposit Date</li>
+                                <li>Interest Rate (optional - for interest calc)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> The tool automatically generates risk-coded aging reports with
+                            high (red), medium (yellow), and low (green) risk levels based on deposit age and compliance
+                            thresholds.
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> For best results, ensure deposit dates are in MM/DD/YYYY format and
+                            amounts are numeric without currency symbols.
+                        </div>
+                    </div>
+
+
+                    <!-- ⭐ RRF Generator -->
+                    <div id="help-rrf-generator" class="help-section">
+                        <h3>RRF Generator</h3>
+                        <div class="help-badge">Tax Tool</div>
+
+                        <p>Generate professional Letter of Instruction from RRF-1 PDF forms with automatic data
+                            extraction and template filling.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-magic"></i> What It Does:</h4>
+                            <ul>
+                                <li>Extracts data from RRF-1 PDF forms (signing person, client name, revenue, etc.)</li>
+                                <li>Calculates filing fee based on revenue tier</li>
+                                <li>Fills Word template with extracted data</li>
+                                <li>Applies professional formatting (Book Antiqua font)</li>
+                                <li>Generates ready-to-send Letter of Instruction</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload RRF-1 PDF Form</h4>
+                                    <p>Upload the completed RRF-1 PDF form with client data</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Upload Word Template</h4>
+                                    <p>Upload Letter of Instruction template with placeholders (<<Date>>, <<Client Name>
+                                                >, etc.)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System extracts data from PDF and fills the Word template automatically</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Download Letter</h4>
+                                    <p>Get professionally formatted Letter of Instruction ready for client</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-code"></i> Template Placeholders:</h4>
+                            <ul>
+                                <li><code>&lt;&lt;Date&gt;&gt;</code> - Current date</li>
+                                <li><code>&lt;&lt;Signing Person&gt;&gt;</code> - Client signing person name</li>
+                                <li><code>&lt;&lt;Title&gt;&gt;</code> - Signing person title</li>
+                                <li><code>&lt;&lt;Client Name&gt;&gt;</code> - Organization name</li>
+                                <li><code>&lt;&lt;Address&gt;&gt;</code> - Full mailing address</li>
+                                <li><code>&lt;&lt;First Name&gt;&gt;</code> - First name only</li>
+                                <li><code>&lt;&lt;Fee&gt;&gt;</code> - Calculated filing fee</li>
+                                <li><code>&lt;&lt;Fiscal Year&gt;&gt;</code> - Tax year</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Fee is automatically calculated based on total revenue using IRS
+                            fee schedule tiers.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-dollar-sign"></i> Fee Schedule (Auto-Calculated):</h4>
+                            <ul>
+                                <li>Under $50K: $25</li>
+                                <li>$50K - $100K: $50</li>
+                                <li>$100K - $250K: $75</li>
+                                <li>$250K - $1M: $100</li>
+                                <li>$1M - $5M: $200</li>
+                                <li>$5M - $20M: $400</li>
+                                <li>$20M - $100M: $800</li>
+                                <li>$100M - $500M: $1,000</li>
+                                <li>Over $500M: $1,200</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- R&M Testwork -->
+                    <div id="help-rm-testwork" class="help-section">
+                        <h3>R&M Testwork Agent</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>Audit tool for analyzing Repair & Maintenance expenses to identify potential capitalization
+                            errors - items that should have been capitalized as fixed assets instead of expensed.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-bullseye"></i> What It Does:</h4>
+                            <ul>
+                                <li>Filters R&M transactions from General Ledger</li>
+                                <li>Performs stratified sampling based on dollar amounts</li>
+                                <li>Auto-includes items above capitalization threshold</li>
+                                <li>Generates samples for 7-attribute testing</li>
+                                <li>Categorizes risk levels (High/Medium/Low)</li>
+                                <li>Creates comprehensive Excel workbook for testing</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload GL File</h4>
+                                    <p>Upload General Ledger Excel with R&M account transactions</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Set Parameters (Optional)</h4>
+                                    <p>Adjust capitalization threshold and materiality if needed</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System filters R&M, generates stratified samples, creates report</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Download Workbook</h4>
+                                    <p>Get Excel workbook with samples and attribute testing checklist</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required GL Columns:</h4>
+                            <ul>
+                                <li><strong>Account Code</strong> - GL account number</li>
+                                <li><strong>Account Name</strong> - Account description</li>
+                                <li><strong>Description</strong> - Transaction description</li>
+                                <li><strong>Amount</strong> - Transaction amount</li>
+                            </ul>
+                            <p><strong>Optional columns:</strong> Date, Reference, Vendor Name</p>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-list-ol"></i> 7 Attribute Checks:</h4>
+                            <ul>
+                                <li><strong>Attribute 1:</strong> Amount matches supporting documentation</li>
+                                <li><strong>Attribute 2:</strong> Proper authorization obtained</li>
+                                <li><strong>Attribute 3:</strong> Documents properly marked (cancelled)</li>
+                                <li><strong>Attribute 4:</strong> Expense relates to current fiscal year</li>
+                                <li><strong>Attribute 5:</strong> Evidence of pre-approval exists</li>
+                                <li><strong>Attribute 6:</strong> Segregation of duties maintained</li>
+                                <li><strong>Attribute 7:</strong> Proper expense/capital classification</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Excel Output Contains:</h4>
+                            <ul>
+                                <li><strong>Executive Summary:</strong> Population metrics, sampling statistics,
+                                    coverage</li>
+                                <li><strong>Samples Selected:</strong> All selected samples with details and risk levels
+                                </li>
+                                <li><strong>Attributes Checklist:</strong> Testing grid for 7 attributes per sample</li>
+                                <li><strong>Attribute Descriptions:</strong> Guidelines for each attribute test</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-cogs"></i> Sampling Logic:</h4>
+                            <ul>
+                                <li><strong>Auto-Include:</strong> All items ≥ capitalization threshold ($5,000 default)
+                                </li>
+                                <li><strong>Stratification Bands:</strong>
+                                    <ul style="margin-top: 8px;">
+                                        <li>$0 - $1,000 (3 samples)</li>
+                                        <li>$1,000 - $2,500 (3 samples)</li>
+                                        <li>$2,500 - $5,000 (4 samples)</li>
+                                        <li>$5,000 - $10,000 (5 samples)</li>
+                                        <li>Above $10,000 (5 samples)</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Selection:</strong> Top items by amount in each stratum</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> The tool automatically identifies R&M transactions by searching
+                            for keywords like "Repair", "Maintenance", "R&M" in account names and descriptions.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Analyze R&M expenses for capitalization errors"</li>
+                                <li>"Run R&M testwork on my GL file"</li>
+                                <li>"Test repair and maintenance expenses"</li>
+                                <li>"Check if any R&M should be capitalized"</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> Ensure your GL file contains R&M account transactions. The tool
+                            filters based on account names containing: Repair, Maintenance, R&M, Repairs.
+                        </div>
+                    </div>
+                    <!-- ⭐ Journal Entry Testwork -->
+                    <div id="help-je-testwork" class="help-section">
+                        <h3>Journal Entry Testwork Agent</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>AI-powered journal entry audit tool for risk analysis, sample selection, and comprehensive
+                            workpaper generation with 9 automated risk heuristics.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-bullseye"></i> What It Does:</h4>
+                            <ul>
+                                <li>Ingests GL data from multiple formats (Excel, CSV, PDF)</li>
+                                <li>Applies 9 risk heuristics to identify high-risk entries</li>
+                                <li>Performs risk-based stratified sampling</li>
+                                <li>Calculates overall risk scores (Critical/High/Medium/Low)</li>
+                                <li>Generates 6-7 comprehensive audit workpapers</li>
+                                <li>Creates AI-generated summary memo (optional)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload GL File</h4>
+                                    <p>Upload General Ledger with journal entry transactions (Excel/CSV/PDF)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Set Parameters (Optional)</h4>
+                                    <p>Adjust investigation threshold, materiality, coverage target if needed</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Automatic Risk Analysis</h4>
+                                    <p>System applies 9 risk heuristics and generates risk scores</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Sample Selection</h4>
+                                    <p>Risk-based stratified sampling selects entries for testing</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Download Workpapers</h4>
+                                    <p>Get 6-7 Excel workpapers + AI-generated summary memo</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required GL Columns:</h4>
+                            <p>Your GL file should contain these columns (system auto-maps variations):</p>
+                            <ul>
+                                <li><strong>Date</strong> - Transaction date</li>
+                                <li><strong>Account</strong> - GL account number/code</li>
+                                <li><strong>Description</strong> - Transaction description</li>
+                                <li><strong>Debit</strong> - Debit amount</li>
+                                <li><strong>Credit</strong> - Credit amount</li>
+                            </ul>
+                            <p><strong>Optional columns:</strong> Doc No, User, Type, Reference</p>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-search-plus"></i> 9 Risk Heuristics:</h4>
+                            <ul>
+                                <li><strong>Keyword Detection:</strong> Adjusting, reversal, correction, year-end, JE,
+                                    manual</li>
+                                <li><strong>Period-End Window:</strong> Entries posted within 7 days of period end</li>
+                                <li><strong>Manual/Admin Users:</strong> Entries by manual or system users</li>
+                                <li><strong>Round Amounts:</strong> Entries with suspiciously round dollar amounts</li>
+                                <li><strong>Suspense Accounts:</strong> Entries to/from suspense or clearing accounts
+                                </li>
+                                <li><strong>Large Amounts:</strong> Entries above investigation threshold ($1,000
+                                    default)</li>
+                                <li><strong>High-Risk Accounts:</strong> Revenue, equity, retained earnings accounts
+                                </li>
+                                <li><strong>Unusual Timing:</strong> Weekend or after-hours postings</li>
+                                <li><strong>Split Entries:</strong> Same document number across multiple accounts</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-chart-bar"></i> Risk Scoring:</h4>
+                            <p>Each risk heuristic has a weight (1-3 points). Total risk score determines category:</p>
+                            <ul>
+                                <li><strong>Critical Risk:</strong> Score ≥ 8 (multiple high-risk indicators)</li>
+                                <li><strong>High Risk:</strong> Score 4-7 (several risk indicators)</li>
+                                <li><strong>Medium Risk:</strong> Score 1-3 (few risk indicators)</li>
+                                <li><strong>Low Risk:</strong> Score 0 (no risk indicators)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Excel Output Contains:</h4>
+                            <ul>
+                                <li><strong>JE_Population.xlsx:</strong> Complete population with all risk flags and
+                                    scores</li>
+                                <li><strong>JE_Sample_Selection.xlsx:</strong> Selected samples with selection rationale
+                                </li>
+                                <li><strong>JE_Request_List.xlsx:</strong> PBC request list for supporting documentation
+                                </li>
+                                <li><strong>JE_Test_Workpaper.xlsx:</strong> Testing template with 5 attribute tests
+                                </li>
+                                <li><strong>JE_Exceptions_Log.xlsx:</strong> Exception tracking template</li>
+                                <li><strong>Proposed_AJEs.xlsx:</strong> Adjusting journal entries template</li>
+                                <li><strong>JE_Summary_Memo.md:</strong> AI-generated executive summary (optional)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-list-check"></i> 5 Attribute Tests:</h4>
+                            <p>Testing template includes these standard audit tests:</p>
+                            <ul>
+                                <li><strong>Test 1:</strong> Entry is necessary and reasonable</li>
+                                <li><strong>Test 2:</strong> Adequate supporting documentation exists</li>
+                                <li><strong>Test 3:</strong> Amount agrees to supporting documentation</li>
+                                <li><strong>Test 4:</strong> Entry relates to correct fiscal period</li>
+                                <li><strong>Test 5:</strong> Proper review and approval per policy</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-cogs"></i> Sampling Logic:</h4>
+                            <ul>
+                                <li><strong>Critical/High Risk:</strong> All entries auto-selected for testing</li>
+                                <li><strong>Stratification:</strong> Remaining entries grouped by dollar amount</li>
+                                <li><strong>Coverage Target:</strong> 80% default (adjustable)</li>
+                                <li><strong>Maximum Sample:</strong> 150 entries (prevents over-sampling)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> The tool automatically identifies journal entries by looking for
+                            keywords like "adjusting", "correction", "reversal" in descriptions and types like "GJ",
+                            "JV", "AJE" in the type field.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Analyze journal entries for audit testing"</li>
+                                <li>"Test journal entries from my GL file"</li>
+                                <li>"Run JE testwork with risk analysis"</li>
+                                <li>"Select journal entry samples for SOX testing"</li>
+                                <li>"Generate journal entry audit workpapers"</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-sliders-h"></i> Optional Parameters:</h4>
+                            <ul>
+                                <li><strong>investigate_threshold:</strong> $1,000 default (flag large entries)</li>
+                                <li><strong>materiality:</strong> $10,000 default (overall materiality)</li>
+                                <li><strong>coverage_target:</strong> 0.8 default (80% coverage)</li>
+                                <li><strong>period_end_window:</strong> 7 days default (flag period-end entries)</li>
+                                <li><strong>high_risk_keywords:</strong> Custom keyword list (comma-separated)</li>
+                                <li><strong>framework:</strong> GAAP (default) or IFRS</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> The tool filters for journal entries automatically. If your GL
+                            contains regular transactions, they'll be excluded based on transaction type, description,
+                            and document number patterns.
+                        </div>
+                    </div>
+                    <!-- Prepaid Expense Analysis -->
+                    <div id="help-prepaid-analysis" class="help-section">
+                        <h3>Prepaid Expense Analysis</h3>
+                        <div class="help-badge audit">Audit Tool</div>
+
+                        <p>Comprehensive analysis of prepaid expenses by comparing General Ledger, Trial Balance, and
+                            invoice data. Automatically generates journal entries for discrepancies.</p>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-bullseye"></i> What It Does:</h4>
+                            <ul>
+                                <li>Compares GL, TB, and invoice data for prepaid accounts</li>
+                                <li>Recalculates expected prepaid balances based on invoice data</li>
+                                <li>Identifies material discrepancies</li>
+                                <li>Generates adjusting journal entries automatically</li>
+                                <li>Creates comprehensive Excel reports</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-steps">
+                            <div class="help-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Upload 3 Files</h4>
+                                    <p>Upload General Ledger, Trial Balance, and Invoice files (Excel/CSV/PDF)</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Automatic Processing</h4>
+                                    <p>System processes each file and stores data in MongoDB</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Analysis Execution</h4>
+                                    <p>Compares recorded vs. calculated balances for all prepaid accounts</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Discrepancy Detection</h4>
+                                    <p>Flags discrepancies exceeding materiality threshold</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Journal Entry Generation</h4>
+                                    <p>Creates balanced AJEs to resolve discrepancies</p>
+                                </div>
+                            </div>
+
+                            <div class="help-step">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <h4>Download Reports</h4>
+                                    <p>Get 3 comprehensive Excel workpapers</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-upload"></i> Required Files:</h4>
+                            <ul>
+                                <li><strong>GL File:</strong> General Ledger with prepaid accounts (Excel/CSV/PDF)</li>
+                                <li><strong>TB File:</strong> Trial Balance with prepaid accounts (Excel/CSV/PDF)</li>
+                                <li><strong>Invoice File:</strong> Supporting invoices for prepaid expenses
+                                    (Excel/CSV/PDF)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required GL/TB Columns:</h4>
+                            <ul>
+                                <li><strong>Account Number</strong> - GL account code</li>
+                                <li><strong>Account Name</strong> - Account description</li>
+                                <li><strong>Balance</strong> - Account balance</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Required Invoice Columns:</h4>
+                            <ul>
+                                <li><strong>Invoice Number</strong> - Unique invoice identifier</li>
+                                <li><strong>Date</strong> - Invoice date</li>
+                                <li><strong>Amount</strong> - Invoice amount</li>
+                                <li><strong>Category</strong> - Prepaid expense category (optional)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Excel Output Contains:</h4>
+                            <ul>
+                                <li><strong>Analysis_Summary.xlsx:</strong> Complete analysis with GL, TB, and
+                                    recalculated balances</li>
+                                <li><strong>Discrepancies.xlsx:</strong> All identified discrepancies with details</li>
+                                <li><strong>Proposed_Journal_Entries.xlsx:</strong> Balanced AJEs ready for posting</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-cogs"></i> Analysis Logic:</h4>
+                            <ul>
+                                <li>Filters prepaid accounts (account numbers starting with "1" or containing
+                                    "prepaid"/"deferred")</li>
+                                <li>Matches invoices to accounts by category or account number</li>
+                                <li>Recalculates expected balance (simplified: 50% of invoice total)</li>
+                                <li>Compares GL/TB balances to recalculated balance</li>
+                                <li>Flags discrepancies above threshold (default: $100)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <strong>Pro Tip:</strong> Ensure your invoice file has a "Category" column matching account
+                            names for automatic matching. Otherwise, provide "Account Number" in invoice data.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-rocket"></i> Usage Examples:</h4>
+                            <ul>
+                                <li>"Analyze prepaid expenses from my GL, TB, and invoice files"</li>
+                                <li>"Run prepaid expense analysis"</li>
+                                <li>"Check for prepaid discrepancies"</li>
+                                <li>"Generate journal entries for prepaid adjustments"</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-sliders-h"></i> Optional Parameters:</h4>
+                            <ul>
+                                <li><strong>client_name:</strong> "ABC Company" (default: "Client")</li>
+                                <li><strong>materiality_threshold:</strong> 100.00 (default: $100)</li>
+                                <li><strong>analysis_date:</strong> "2025-01-19" (default: current date)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Note:</strong> The recalculation logic is simplified (50% of invoice total). For
+                            production use, enhance the logic to track amortization schedules and expense recognition
+                            patterns.
+                        </div>
+                    </div>
+                    <!-- GENERAL SECTIONS -->
+
+                    <!-- File Formats -->
+                    <div id="help-file-formats" class="help-section">
+                        <h3>Supported File Formats</h3>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-check-circle"></i> Accepted File Types</h4>
+                            <ul>
+                                <li><i class="fas fa-file-excel"></i> .xlsx (Excel 2007+)</li>
+                                <li><i class="fas fa-file-excel"></i> .xls (Excel 97-2003)</li>
+                                <li><i class="fas fa-file-csv"></i> .csv (Comma-separated)</li>
+                                <li><i class="fas fa-file-pdf"></i> .pdf (Documents)</li>
+                                <li><i class="fas fa-file-word"></i> .docx/.doc (Word)</li>
+                                <li><i class="fas fa-file-image"></i> .png, .jpg, .jpeg (Images)</li>
+                                <li><i class="fas fa-file-alt"></i> .txt, .md (Text files)</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Important:</strong> Ensure Excel files have column headers in the first row.
+                            Maximum
+                            file size: 1GB.
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-table"></i> Excel Best Practices</h4>
+                            <ul>
+                                <li>Use clear, descriptive column headers</li>
+                                <li>Avoid merged cells</li>
+                                <li>Keep data in tabular format (no pivot tables)</li>
+                                <li>Remove empty rows between data</li>
+                                <li>Use consistent date formats (MM/DD/YYYY)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Troubleshooting -->
+                    <div id="help-troubleshooting" class="help-section">
+                        <h3>Troubleshooting</h3>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-upload"></i> File upload fails</h4>
+                            <ul>
+                                <li>Check file size (max 1GB)</li>
+                                <li>Verify file extension is supported</li>
+                                <li>Close file in Excel before uploading</li>
+                                <li>Try a different browser if issues persist</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-file-excel"></i> Document generation error</h4>
+                            <ul>
+                                <li>Verify Excel has all required columns</li>
+                                <li>Check for empty rows in data</li>
+                                <li>Ensure dates are in MM/DD/YYYY format</li>
+                                <li>Remove special characters from data</li>
+                                <li>Check that numeric fields contain only numbers</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-download"></i> Download not working</h4>
+                            <ul>
+                                <li>Check browser's download settings</li>
+                                <li>Disable pop-up blockers</li>
+                                <li>Clear browser cache and cookies</li>
+                                <li>Try right-click → "Save Link As"</li>
+                                <li>Try refreshing and regenerating</li>
+                            </ul>
+                        </div>
+
+                        <div class="help-card">
+                            <h4><i class="fas fa-comments"></i> AI not responding correctly</h4>
+                            <ul>
+                                <li>Be more specific in your request</li>
+                                <li>Include all necessary details</li>
+                                <li>Use clear, simple language</li>
+                                <li>Try rephrasing your question</li>
+                                <li>Start a new chat if needed</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Keyboard Shortcuts -->
+                    <div id="help-shortcuts" class="help-section">
+                        <h3>Keyboard Shortcuts</h3>
+
+                        <p>Use these shortcuts to navigate faster:</p>
+
+                        <table class="shortcuts-table">
+                            <tr>
+                                <td><i class="fas fa-paper-plane"></i> Send message</td>
+                                <td><kbd>Enter</kbd></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-level-down-alt"></i> New line in message</td>
+                                <td><kbd>Shift</kbd> + <kbd>Enter</kbd></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-question-circle"></i> Open this help guide</td>
+                                <td><kbd>Ctrl</kbd> + <kbd>H</kbd></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-trash"></i> Clear chat</td>
+                                <td><kbd>Ctrl</kbd> + <kbd>K</kbd></td>
+                            </tr>
+                            <tr>
+                                <td><i class="fas fa-paperclip"></i> Toggle file upload</td>
+                                <td><kbd>Ctrl</kbd> + <kbd>/</kbd></td>
+                            </tr>
+                        </table>
+
+                        <div class="help-tip" style="margin-top: 20px;">
+                            <i class="fas fa-keyboard"></i>
+                            <strong>Tip:</strong> On Mac, use <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+</body>
+
+</html>

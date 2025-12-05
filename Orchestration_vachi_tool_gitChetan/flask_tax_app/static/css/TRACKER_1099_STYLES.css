@@ -1,0 +1,299 @@
+/* ============================================================================
+   1099 TRACKER MULTI-STEP RESULT STYLING
+   ============================================================================ */
+
+.tracker-1099-result {
+    background: linear-gradient(135deg, #f8f9ff 0%, #fff 100%);
+    border: 2px solid #413178;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 10px 0;
+}
+
+.tracker-step {
+    background: white;
+    border-left: 4px solid #413178;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    box-shadow: 0 2px 8px rgba(65, 49, 120, 0.1);
+}
+
+.tracker-step h4 {
+    color: #413178;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tracker-step h4::before {
+    content: '✓';
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #413178;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 24px;
+    font-size: 14px;
+}
+
+.tracker-step ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tracker-step li {
+    padding: 5px 0;
+    color: #555;
+    font-size: 14px;
+}
+
+.tracker-step li::before {
+    content: '▸';
+    color: #413178;
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+/* Step Status Badges */
+.step-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.step-badge.completed {
+    background: #4caf50;
+    color: white;
+}
+
+.step-badge.processing {
+    background: #ff9800;
+    color: white;
+}
+
+.step-badge.pending {
+    background: #e0e0e0;
+    color: #666;
+}
+
+/* Progress Bar for Multi-Step */
+.tracker-progress {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.tracker-progress::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e0e0e0;
+    z-index: 0;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.progress-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #999;
+    margin-bottom: 8px;
+}
+
+.progress-circle.completed {
+    background: #413178;
+    border-color: #413178;
+    color: white;
+}
+
+.progress-circle.active {
+    background: #7c6bb5;
+    border-color: #7c6bb5;
+    color: white;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.progress-label {
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+    max-width: 80px;
+}
+
+/* Summary Stats */
+.tracker-summary {
+    background: #f5f3ff;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 15px 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.summary-stat {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #413178;
+    display: block;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+}
+
+/* Category Breakdown */
+.category-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.category-item {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.category-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.category-count {
+    background: #413178;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Enhanced Download Button for 1099 */
+.tracker-1099-result .download-button {
+    background: linear-gradient(135deg, #413178 0%, #7c6bb5 100%);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(65, 49, 120, 0.3);
+    transition: all 0.3s ease;
+    margin: 20px 0;
+}
+
+.tracker-1099-result .download-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(65, 49, 120, 0.4);
+}
+
+.tracker-1099-result .download-button i {
+    font-size: 18px;
+}
+
+/* Loading State for Multi-Step */
+.tracker-loading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #e0e0e0;
+    border-top-color: #413178;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-text {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .tracker-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .category-breakdown {
+        grid-template-columns: 1fr;
+    }
+
+    .tracker-progress {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .tracker-progress::before {
+        display: none;
+    }
+}

@@ -1,0 +1,248 @@
+/* Additional CSS for Dual-Mode Support */
+/* Add this to your existing style.css */
+
+/* Alert Messages */
+.alert {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    font-size: 14px;
+    gap: 12px;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.alert-message {
+    flex-grow: 1;
+    line-height: 1.5;
+}
+
+.alert-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+/* Alert Types */
+.alert-error {
+    background-color: #fee;
+    border-left-color: #dc3545;
+    color: #721c24;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-left-color: #ffc107;
+    color: #856404;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-left-color: #28a745;
+    color: #155724;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    border-left-color: #17a2b8;
+    color: #0c5460;
+}
+
+/* Info Message (for optional file status) */
+.info-message {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    margin-top: 15px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+    font-size: 13px;
+    color: #6c757d;
+    gap: 10px;
+}
+
+.info-icon {
+    font-size: 18px;
+}
+
+/* Upload Success/Error States */
+.upload-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    color: #6c757d;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #413178;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.upload-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: #d4edda;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.file-icon {
+    font-size: 20px;
+}
+
+.file-name {
+    flex-grow: 1;
+    font-weight: 500;
+    color: #155724;
+}
+
+.file-size {
+    color: #6c757d;
+    font-size: 12px;
+}
+
+.remove-file {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #721c24;
+    padding: 0 5px;
+    transition: color 0.2s;
+}
+
+.remove-file:hover {
+    color: #dc3545;
+}
+
+.upload-error {
+    padding: 10px;
+    background-color: #fee;
+    border-radius: 6px;
+    color: #721c24;
+    font-size: 13px;
+}
+
+/* Button in Alert */
+.alert .btn {
+    margin-left: auto;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 4px;
+    background-color: #413178;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-sm:hover {
+    background-color: #32256b;
+}
+
+/* Drag Over State */
+.upload-area.drag-over {
+    border-color: #413178;
+    background-color: #f8f7fc;
+}
+
+/* Conversational Mode Badge */
+.mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background-color: #e7f3ff;
+    color: #0066cc;
+    margin-left: 10px;
+}
+
+.mode-badge.action-mode {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Make prompt input more prominent */
+#prompt-input {
+    min-height: 60px;
+    font-size: 15px;
+    border: 2px solid #dee2e6;
+    transition: border-color 0.2s;
+}
+
+#prompt-input:focus {
+    border-color: #413178;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(65, 49, 120, 0.1);
+}
+
+/* Optional label styling */
+.optional-label {
+    color: #6c757d;
+    font-size: 12px;
+    font-weight: normal;
+    margin-left: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .alert {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .alert .btn-sm {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}
